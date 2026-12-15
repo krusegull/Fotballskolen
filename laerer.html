@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Fotballskolen – lærersiden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2e8;--ink:#14213d;--muted:#5a6280;--card:#fff;--line:#e3dccb;--navy:#0a1030;--l5:#f39200;--gold:#e2b93b;--ok:#1c8a4c;--no:#c62828}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+button,input,textarea{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:0;padding:8px 16px;font-weight:800;background:#ece6d6;color:var(--ink)}
+button.go{background:linear-gradient(180deg,#ffe28a,var(--gold));box-shadow:0 3px 0 #a9821f}
+button.rod{background:#fde2e2;color:#7f1d1d}
+:focus-visible{outline:3px solid var(--l5);outline-offset:2px}
+a{color:#1d3a8a}
+header{background:var(--navy);color:#fff;padding:18px 16px}
+.hin{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{font-size:40px}header h1 span{color:#ffd76a}
+header nav{display:flex;gap:8px;flex-wrap:wrap}header nav a,header nav button{color:#fff;background:rgba(255,255,255,.12);text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:800;min-height:44px;display:inline-flex;align-items:center}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.panel h2{font-size:30px;margin-bottom:8px}
+.kode{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.kode b{font:800 44px/1 "Barlow Condensed",sans-serif;letter-spacing:2px;background:#fff1d6;border:3px dashed var(--l5);padding:8px 16px;border-radius:12px}
+.lenke{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.lenke input{flex:1 1 260px;border:2px solid var(--line);border-radius:10px;padding:10px;font-size:16px;background:#faf8f2}
+ol.steg{margin:8px 0 0;padding-left:22px}
+.elever{display:grid;gap:10px}
+.elev{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fffdf8}
+@media(max-width:700px){.elev{grid-template-columns:1fr}}
+.elev .n b{font-size:20px;display:block}.elev .n small{color:var(--muted)}
+.dots{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.dots i{width:22px;height:22px;border-radius:50%;background:#ddd4bf;display:inline-grid;place-items:center;font-size:12px;font-style:normal;font-weight:800;color:#fff}
+.dots i.ok{background:var(--ok)}.dots i.paa{background:var(--l5)}.dots span{margin-left:6px;font-weight:800;font-size:15px}
+.tom{color:var(--muted)}
+.detalj h2{font-size:34px}
+.st{border-top:2px solid var(--line);padding-top:12px;margin-top:16px}.st h3{font-size:26px;color:#9a3412}
+.sv{background:#faf8f2;border-radius:12px;padding:10px 14px;margin:8px 0}.sv small{display:block;color:var(--muted);font-weight:800}.sv p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.sv.valg p+p{margin-top:2px}
+.pill{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:#e8eefc;margin-left:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.msg{background:#dcf5e5;border-radius:12px;padding:12px 14px;font-weight:800;margin-top:12px}.msg.no{background:#fde2e2}
+.liten{font-size:15px;color:var(--muted)}
+.slett input{border:2px solid var(--line);border-radius:10px;padding:10px;font-size:16px}
+.mplan{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="hin"><h1>Fotballskolen <span>· lærersiden</span></h1><nav><a href="/">Til elevappen</a><button id="ut" type="button">Logg ut</button></nav></div></header>
+<main id="m"><p>Laster …</p></main>
+<script src="/data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:body?JSON.stringify(body):undefined});let j={};try{j=await r.json()}catch(e){}return {s:r.status,j}}
+const tid=d=>{if(!d)return 'aldri';const t=new Date(d),s=(Date.now()-t)/1000;if(s<90)return 'akkurat nå';if(s<3600)return Math.round(s/60)+' min siden';if(s<86400)return Math.round(s/3600)+' t siden';return t.toLocaleDateString('nb-NO',{day:'numeric',month:'short'})+' kl. '+t.toLocaleTimeString('nb-NO',{hour:'2-digit',minute:'2-digit'})};
+let data=null,aapen=null,timer=null,melding='';
+function prog(st){st=st||{};return '<div class="dots">'+STASJONER.map((s,i)=>{const x=st[s.id];const ok=x&&x.done,paa=x&&!ok&&x.i>=0;return '<i class="'+(ok?'ok':paa?'paa':'')+'" title="'+esc(s.navn)+(ok?': ferdig':paa?': i gang':'')+'">'+(ok?'✓':i+1)+'</i>'}).join('')+'<span>'+STASJONER.filter(s=>st[s.id]&&st[s.id].done).length+' av 8</span></div>'}
+async function last(){const r=await api('/api/laerer');if(r.s===401){location.href='/';return}
+ if(r.s===403){$('#m').innerHTML='<div class="panel"><h2>Bare for lærere</h2><p>Du er logget inn som elev. <a href="/">Gå til elevappen</a>.</p></div>';return}
+ if(r.s!==200){$('#m').innerHTML='<div class="panel"><p>'+esc(r.j.feil||'Fikk ikke hentet elevene.')+'</p><button id="igjen">Prøv igjen</button></div>';$('#igjen').onclick=last;return}
+ data=r.j;if(aapen)return visElev(aapen,true);oversikt()}
+function oversikt(){aapen=null;const g=data.gruppe,link=location.origin+'/?kode='+encodeURIComponent(g.kode);
+ $('#m').innerHTML='<section class="panel"><h2>'+esc(g.navn)+'</h2><div class="kode"><div><p class="liten">Gruppekoden din</p><b>'+esc(g.kode)+'</b></div><div><p>Elevene lager bruker med denne koden. Da havner de i gruppa di.</p></div></div>'
+ +'<div class="lenke"><input id="lnk" readonly value="'+esc(link)+'" aria-label="Lenke til elevene"><button class="go" id="kop">Kopier lenke</button></div><p class="liten">Lenken fyller inn koden automatisk. Del den på Teams, e-post eller tavla.</p>'
+ +'<details><summary><b>Slik kommer elevene i gang</b></summary><ol class="steg"><li>Eleven åpner lenken og trykker <b>Ny bruker</b>.</li><li>Eleven lager et brukernavn uten mellomrom (gjerne fornavn og et tall, ikke etternavn) og et passord på minst 4 tegn.</li><li>Neste gang trykker eleven <b>Logg inn</b>. Alt eleven har gjort, ligger der, også på en annen maskin.</li><li>Glemt passord? Trykk på eleven her og velg <b>Lag nytt passord</b>.</li></ol></details>'
+ +'<div class="row"><button id="gnavn">Endre navnet på gruppa</button></div></section>'
+ +'<section class="panel"><h2>Elevene ('+data.elever.length+')</h2>'+(melding?'<p class="msg">'+esc(melding)+'</p>':'')
+ +(data.elever.length?'<div class="elever">'+data.elever.map(e=>'<div class="elev"><div class="n"><b>'+esc(e.navn||e.brukernavn)+'</b><small>@'+esc(e.brukernavn)+' · sist inne '+esc(tid(e.sist_inne))+'</small></div>'+prog(e.st)+'<button class="go" data-e="'+e.id+'">Se svarene</button></div>').join('')+'</div>':'<p class="tom">Ingen elever ennå. Del lenken over.</p>')
+ +'<p class="liten">Siden oppdateres av seg selv hvert 30. sekund.</p></section>';
+ melding='';
+ $('#kop').onclick=async()=>{const i=$('#lnk');try{await navigator.clipboard.writeText(i.value);$('#kop').textContent='✓ Kopiert'}catch(e){i.select();$('#kop').textContent='Merk og kopier'}};
+ $('#gnavn').onclick=()=>{const sec=$('#gnavn').parentNode;sec.innerHTML='<input id="gn" value="'+esc(g.navn)+'" maxlength="60" style="flex:1;border:2px solid var(--line);border-radius:10px;padding:10px"><button class="go" id="gl">Lagre</button>';$('#gn').focus();$('#gl').onclick=async()=>{const r=await api('/api/laerer',{handling:'gruppenavn',navn:$('#gn').value});if(r.s===200)last()}};
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>visElev(+b.dataset.e))}
+function svarListe(S){const out=[];S=S||{};const sv=S.svar||{};
+ STASJONER.forEach(s=>{const rows=[];const x0=(S.st||{})[s.id];s.steg.forEach(it=>{const a=sv[it.k];
+  if(it.type==='skriv'&&a)rows.push('<div class="sv"><small>'+esc(it.q)+'</small><p>'+(a.hopp?'<i>(hoppet over)</i>':esc(a.t))+'</p></div>');
+  if(it.type==='gjett'&&a!=null)rows.push('<div class="sv"><small>Hva tror du? '+esc(it.q)+'</small><p>'+esc(it.a[a])+'</p></div>');
+  if(it.type==='mc'&&a!=null){const f=(sv[it.k+':f']||[]).length;rows.push('<div class="sv"><small>'+esc(it.q)+'</small><p>✓ '+esc(it.a[a])+(f?'<span class="pill">'+(f+1)+' forsøk</span>':'<span class="pill">første forsøk</span>')+'</p></div>')}
+  if(it.type==='video'&&it.stopp&&sv[it.k+':stopp']!=null)rows.push('<div class="sv"><small>Film: '+esc(it.stopp.q)+'</small><p>'+esc(it.stopp.a[sv[it.k+':stopp']])+'</p></div>');
+  if(it.type==='valg'&&a){const p=(S.plans||{})[it.id];const l=[];if(a.v1!=null)l.push('<p><b>Valgte:</b> '+esc(it.a[a.v1].t)+'</p>');if(it.twist&&a.v2!=null)l.push('<p><b>Men så:</b> '+esc(it.twist.a[a.v2].t)+'</p>');if(a.v3!=null)l.push('<p><b>Tror '+esc(it.hvem||'')+' ville:</b> '+esc(it.a[a.v3].t)+'</p>');if(p)l.push('<p><b>Plan:</b> '+esc(it.plan.hvis+' så '+(p.t||''))+'</p>');rows.push('<div class="sv valg"><small>'+esc(it.tittel)+'</small>'+l.join('')+'</div>')}
+  if(it.type==='trening'&&a)rows.push('<div class="sv"><small>Treningsuke</small><p>'+esc((a.v||[]).join(', '))+' – '+esc((a.d||[]).join(', '))+'</p></div>');
+  if(it.type==='sovn'&&S.svar.leggetid)rows.push('<div class="sv"><small>Leggetid</small><p>Står opp '+esc(S.svar.opp)+', legger seg '+esc(S.svar.leggetid)+', mobilen bort '+esc(S.svar.mobil)+'</p></div>');
+  if(it.type==='kontrakt'&&(S.signert||(x0&&x0.i>0)))rows.push('<div class="sv"><small>Kontrakten</small><p>'+(S.signert?'✓ Skrevet under: '+esc(S.signert):'Ikke skrevet under ennå')+'</p></div>');
+ });
+ const x=(S.st||{})[s.id];out.push('<div class="st"><h3>'+esc(s.navn)+' – '+esc(s.tittel)+(x&&x.done?' <span class="pill">ferdig</span>':x&&x.i>=0?' <span class="pill">i gang</span>':'')+'</h3>'+(rows.length?rows.join(''):'<p class="tom">Ingen svar ennå.</p>')+'</div>')});
+ const top=(sv.topp||[]);if(top.length){const V=STASJONER.find(s=>s.id==='rodtvet').steg.filter(x=>x.type==='valg');out.push('<div class="st"><h3>De viktigste hvis–så-planene</h3>'+top.map(id=>{const v=V.find(x=>x.id===id),p=(S.plans||{})[id];return v&&p?'<div class="sv"><p>'+esc(v.plan.hvis+' så '+(p.t||''))+'</p></div>':''}).join('')+'</div>')}
+ const uke=S.uke||{};const n=Object.values(uke).filter(Boolean).length;if(n)out.push('<div class="st"><h3>Ukesjekk</h3><p>'+n+' kryss denne uka.</p></div>');
+ return out.join('')}
+function tekstSvar(e){const d=document.createElement('div');d.innerHTML=svarListe(e.data);return (e.data&&e.data.kort&&e.data.kort.navn?e.data.kort.navn+' ':'')+'(@'+e.brukernavn+')\n'+[...d.querySelectorAll('h3,.sv')].map(x=>x.tagName==='H3'?'\n'+x.textContent.toUpperCase():x.innerText.replace(/\n+/g,' – ')).join('\n')}
+async function visElev(id,stille){aapen=id;const r=await api('/api/laerer?id='+id);if(r.s!==200){aapen=null;melding=r.j.feil||'Fant ikke eleven.';return last()}
+ const e=r.j.elev,S=e.data||{};const ny=!stille;
+ const scroll=window.scrollY;
+ $('#m').innerHTML='<div class="row"><button id="tilb">◀ Alle elevene</button></div><section class="panel detalj"><h2>'+esc((S.kort&&S.kort.navn)||e.brukernavn)+'</h2><p class="liten">@'+esc(e.brukernavn)+' · sist inne '+esc(tid(e.sist_inne))+' · sist lagret '+esc(tid(e.oppdatert))+'</p>'+prog(S.st)
+ +(melding?'<p class="msg">'+melding+'</p>':'')
+ +'<div class="row"><button class="go" id="kopier">Kopier alle svar</button><button id="pw">Lag nytt passord</button><button id="nf">Start eleven på nytt</button><button class="rod" id="sl">Slett eleven</button></div><div id="handl"></div>'
+ +svarListe(S)+'</section>';
+ melding='';if(stille)window.scrollTo(0,scroll);else window.scrollTo(0,0);
+ $('#tilb').onclick=()=>{aapen=null;last()};
+ $('#kopier').onclick=async()=>{const t=tekstSvar(e);try{await navigator.clipboard.writeText(t);$('#kopier').textContent='✓ Kopiert'}catch(x){$('#handl').innerHTML='<textarea style="width:100%;height:220px">'+esc(t)+'</textarea>';$('#handl textarea').select()}};
+ $('#pw').onclick=()=>{$('#handl').innerHTML='<p class="msg">Eleven blir logget ut og må bruke det nye passordet. Fremdriften blir ikke borte.</p><div class="row"><button class="go" id="pwok">Ja, lag nytt passord</button><button id="avb">Avbryt</button></div>';$('#avb').onclick=()=>$('#handl').innerHTML='';
+  $('#pwok').onclick=async()=>{const x=await api('/api/laerer',{handling:'nytt-passord',id});$('#handl').innerHTML=x.s===200?'<p class="msg">Nytt passord for @'+esc(x.j.brukernavn)+': <b style="font-size:24px">'+esc(x.j.passord)+'</b><br>Skriv det ned og gi det til eleven.</p>':'<p class="msg no">'+esc(x.j.feil)+'</p>'}};
+ $('#nf').onclick=()=>{$('#handl').innerHTML='<p class="msg no">Dette sletter alle svarene og fremdriften til eleven. Brukeren blir værende. Er du sikker?</p><div class="row"><button class="rod" id="nfok">Ja, start på nytt</button><button id="avb">Avbryt</button></div>';$('#avb').onclick=()=>$('#handl').innerHTML='';
+  $('#nfok').onclick=async()=>{const x=await api('/api/laerer',{handling:'nullstill-fremdrift',id});melding=x.s===200?'Eleven starter på nytt neste gang hen logger inn.':esc(x.j.feil);visElev(id,true)}};
+ $('#sl').onclick=()=>{$('#handl').innerHTML='<div class="slett"><p class="msg no">Brukeren og alle svarene slettes for godt. Skriv brukernavnet <b>'+esc(e.brukernavn)+'</b> for å bekrefte.</p><div class="row"><input id="bk" autocomplete="off"><button class="rod" id="slok">Slett for godt</button><button id="avb">Avbryt</button></div></div>';$('#avb').onclick=()=>$('#handl').innerHTML='';
+  $('#slok').onclick=async()=>{const x=await api('/api/laerer',{handling:'slett',id,bekreft:$('#bk').value});if(x.s===200){aapen=null;melding='Eleven @'+e.brukernavn+' er slettet.';last()}else $('#handl').insertAdjacentHTML('beforeend','<p class="msg no">'+esc(x.j.feil)+'</p>')}};
+}
+$('#ut').onclick=async()=>{await api('/api/loggut',{});location.href='/'};
+last();timer=setInterval(()=>{if(document.visibilityState==='visible'&&!document.querySelector('#handl *')&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))last()},30000);
+}
+</script>
+</body>
+</html>

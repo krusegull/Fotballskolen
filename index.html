@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotballskolen</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a1030">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1030;--bg2:#141c48;--card:#fffaf0;--ink:#14213d;--muted:#5a6280;--gold:#f4d77a;--gold2:#e2b93b;--l5:#f39200;--ok:#1c8a4c;--no:#c62828;--line:#e3dccb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0a1030 radial-gradient(ellipse 120% 600px at top,#1b2766,#0a1030) no-repeat;color:#eef1ff;font:20px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+button,input,textarea{font:inherit}
+button{cursor:pointer;min-height:48px;border-radius:12px;border:0;padding:10px 18px;font-weight:800;color:inherit;background:none}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}.wrap.narrow{max-width:720px;padding-bottom:120px}
+.go{background:linear-gradient(180deg,#ffe28a,var(--gold2));color:#1a1033;box-shadow:0 4px 0 #a9821f}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 #a9821f}
+.go:disabled{background:#6b6f86;color:#d6d8e4;box-shadow:none}
+.go.big{font-size:22px;padding:14px 28px;min-height:58px}
+.alt{background:rgba(255,255,255,.12);color:#fff}
+.card .alt{background:#ece6d6;color:var(--ink)}
+.lnk{color:#c9d0f5;text-decoration:underline;min-height:40px;padding:6px 8px;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}.row.c{justify-content:center}
+.hint{color:var(--muted);font-size:17px;margin:6px 0}
+/* splash */
+#splash{position:fixed;inset:0;z-index:60;background:#070b1f;display:grid;place-items:center;text-align:center;transition:opacity .6s}
+#splash[hidden]{display:none}#splash.ut{opacity:0;pointer-events:none}
+#splash .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.spin{position:relative;padding:20px;display:grid;gap:14px;justify-items:center}
+.spin h1{font-size:clamp(64px,16vw,130px);font-weight:800;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.6);line-height:.9}
+.spin p{margin:0;font-size:22px;color:#ffe9a8;font-weight:800}
+.kick{display:inline-block;background:var(--l5);color:#fff;font-weight:800;font-family:"Barlow Condensed",sans-serif;font-size:22px;letter-spacing:2px;padding:2px 14px;border-radius:999px;margin:0}
+/* hjem */
+.hero{position:relative;overflow:hidden;min-height:300px;display:grid;place-items:end start}
+.hero .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.hin{position:relative;padding:24px 18px 28px;max-width:860px;width:100%;margin:0 auto}
+.hero h1{font-size:clamp(54px,12vw,96px);font-weight:800;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.hero .sub{font-size:22px;margin:2px 0 16px;color:#ffe9a8;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px;margin:18px 0}
+.box h2{font-size:32px;color:var(--gold);margin-bottom:8px}
+.how{margin:0;padding-left:24px}.how li{margin:4px 0}
+.kart{list-style:none;margin:0;padding:0 0 0 0;position:relative}
+.kart::before{content:"";position:absolute;left:27px;top:24px;bottom:24px;width:8px;background:var(--l5);border-radius:4px}
+.kart li{position:relative;margin:6px 0}
+.kart li button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:8px 10px;border-radius:14px}
+.kart li button:hover:not(:disabled){background:rgba(255,255,255,.07)}
+.dot{position:relative;z-index:1;flex:none;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--ink);border:5px solid var(--l5);display:grid;place-items:center;font-weight:800;font-size:18px}
+.kart li.ok .dot{background:var(--ok);color:#fff}
+.kart li.end .dot{background:var(--gold);width:46px;height:46px;margin-left:-2px}
+.kart li.lock{opacity:.55}
+.kart li.here button{background:rgba(244,215,122,.14);outline:2px solid var(--gold)}
+.sn{flex:1;display:flex;flex-direction:column;line-height:1.15}.sn b{font-family:"Barlow Condensed",sans-serif;font-size:26px;letter-spacing:.5px}.sn small{color:#c9d0f5;font-size:16px;font-weight:700}
+.st{font-size:16px;font-weight:800;color:#c9d0f5}.you{color:var(--gold);animation:blink 1.4s ease-in-out infinite}@keyframes blink{50%{opacity:.45}}
+.dager{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.dager div{background:rgba(255,255,255,.06);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px}.dager b{color:var(--gold);font-family:"Barlow Condensed",sans-serif;font-size:22px}.dager span{font-size:17px}.dager span.ok::after{content:" ✓";color:#7be0a4}
+@media(max-width:520px){.dager{grid-template-columns:1fr}}
+.samling{display:flex;gap:12px;flex-wrap:wrap}
+.mini{padding:0;border-radius:14px}
+.mk,.mini.tom{width:96px;height:132px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:linear-gradient(160deg,var(--c1,#333),#0a1030);border:3px solid var(--gold);overflow:hidden;padding-bottom:6px}
+.mk svg{width:90%;height:auto}.mk b{font-family:"Barlow Condensed",sans-serif;font-size:20px;color:#fff}
+.mini.tom{display:grid;place-items:center;font-size:40px;color:rgba(255,255,255,.3);border-style:dashed;border-color:rgba(255,255,255,.3);background:none}
+.minirow{display:flex;justify-content:center;margin-top:12px}
+.foot{text-align:center;padding:20px 0 40px;color:#8a93c2}
+.uke{display:grid;grid-template-columns:minmax(110px,1.6fr) repeat(7,1fr);gap:6px;align-items:center;margin:10px 0;font-size:15px}.uke b{text-align:center;color:var(--gold)}
+.ck{min-height:40px;padding:0;border-radius:10px;background:rgba(255,255,255,.1);font-size:20px;color:#fff}.ck.on{background:var(--ok)}
+/* runner */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#0a1030ee;backdrop-filter:blur(6px)}
+.bt{flex:1;display:flex;align-items:center;gap:10px;line-height:1.1}.btx{display:flex;flex-direction:column}.bt b{font-family:"Barlow Condensed",sans-serif;font-size:24px;letter-spacing:1px}.bt small{color:#c9d0f5;font-size:15px;font-weight:700}
+.l5{flex:none;width:34px;height:34px;border-radius:50%;background:var(--l5);color:#fff;font:800 20px/34px "Barlow Condensed",sans-serif;text-align:center}
+.prog{height:8px;background:rgba(255,255,255,.12)}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--l5),var(--gold));transition:width .5s}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0a1030f2;border-top:1px solid rgba(255,255,255,.12)}
+.nav .go{min-width:128px;font-size:21px}.nav .alt{padding:10px 12px}.cnt{white-space:nowrap}.nav .go.klar{animation:klar 1.6s ease-in-out infinite}@keyframes klar{50%{box-shadow:0 4px 0 #a9821f,0 0 0 6px rgba(244,215,122,.35)}}
+.cnt{color:#c9d0f5;font-weight:800}
+.card{background:var(--card);color:var(--ink);border-radius:20px;padding:22px 20px;margin:18px 0;box-shadow:0 10px 40px rgba(0,0,0,.35);animation:inn .35s ease-out}
+@keyframes inn{from{opacity:0;transform:translateY(12px)}}
+.card h2{font-size:clamp(32px,6vw,42px);margin:6px 0 10px;color:#0f1a3a}
+.card h2.txt{font-family:Nunito,sans-serif;font-size:24px;line-height:1.4;font-weight:800}
+.card p{margin:0 0 12px}
+.txt p{font-size:21px;line-height:1.65;margin:0 0 14px}
+.w{border-radius:4px;transition:background .1s}.w.on{background:#ffe17a;box-shadow:0 0 0 2px #ffe17a}
+.scene{display:block;width:calc(100% + 40px);margin:-22px -20px 14px;border-radius:20px 20px 0 0;height:auto}
+.tag{display:inline-block;font-weight:800;font-size:14px;letter-spacing:1px;padding:4px 12px;border-radius:999px;background:var(--l5);color:#fff}
+.tag.f{background:#2a6fdb}.tag.g{background:#8a3ffc}.tag.m{background:#0f7b6c}.tag.s{background:#c2410c}.tag.v{background:#b91c1c}.tag.k{background:#a16207}.tag.e{background:#15803d}.tag.r{background:#be123c}.tag.q{background:#475569}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{text-align:left;background:#f1ecdf;color:var(--ink);border:3px solid #ddd4bf;font-size:20px;line-height:1.35;padding:12px 16px}
+.opts button:hover:not(:disabled){border-color:var(--l5)}
+.opts button.valgt{border-color:#8a3ffc;background:#efe6ff}
+.opts button.riktig{border-color:var(--ok);background:#dcf5e5}
+.opts button.feil{border-color:var(--no);background:#fde2e2;text-decoration:line-through;opacity:.7}
+.opts button:disabled:not(.valgt):not(.riktig):not(.feil){opacity:.55}
+.fb{font-weight:800;font-size:19px;padding:12px 14px;border-radius:12px;background:#f1ecdf}.fb.ok{background:#dcf5e5;color:#0d4f2b}.fb.no{background:#fde2e2;color:#7f1d1d}
+.ask{margin-top:16px}.ask>b{font-size:21px;display:block}
+.twist,.ekte,.hvisaa,.hjelp{margin-top:20px;padding-top:16px;border-top:3px dashed var(--line)}
+.ekte{background:#e8f6ec;border:0;border-radius:16px;padding:16px;margin-top:20px}
+.hjelp{background:#fff1d6;border:3px solid #f39200;border-radius:16px;padding:14px 16px}.hjelp p{margin:6px 0;font-size:19px}
+.hs{font-size:21px;margin:10px 0 0}
+.planline{font-weight:800;color:#0d4f2b;background:#dcf5e5;border-radius:12px;padding:10px 14px}
+#egenplan,.fld input,textarea{width:100%;border:3px solid #ddd4bf;border-radius:12px;padding:12px 14px;font-size:21px;background:#fff;color:var(--ink)}
+textarea{line-height:1.5;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{background:#f1ecdf;color:var(--ink);border:3px solid #ddd4bf;min-height:44px;padding:6px 14px;font-size:18px}
+.chip.on{border-color:var(--l5);background:#ffe8cc}
+.chips.big .chip{font-size:24px;padding:10px 20px}
+.cntw{font-weight:800;color:#a16207;font-size:17px}
+.ordgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}
+@media(max-width:480px){.ordgrid{grid-template-columns:1fr}}
+.ordk{position:relative;min-height:130px;padding:0;perspective:800px;background:none}
+.ordk span{position:absolute;inset:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;backface-visibility:hidden;transition:transform .5s}
+.ordk .f{background:linear-gradient(160deg,#22305e,#0a1030);color:#fff;font:800 30px/1.1 "Barlow Condensed",sans-serif}
+.ordk .b{background:#fff1d6;color:var(--ink);transform:rotateY(180deg);font-size:18px;font-weight:700;line-height:1.35;border:3px solid var(--l5)}.ordk .b b{font-family:"Barlow Condensed",sans-serif;font-size:24px;color:#c2410c}
+.ordk.snudd .f{transform:rotateY(180deg)}.ordk.snudd .b{transform:rotateY(360deg)}
+.prikker{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:360px;margin:14px auto}
+.prikker i{aspect-ratio:1;border-radius:50%;background:#c9cede;animation:pp .4s both;animation-delay:var(--d)}
+.prikker i.gull{background:var(--gold2);box-shadow:0 0 0 3px #ffe9a8;animation:pp .4s both var(--d),glow 1.2s 1.6s ease-in-out infinite}
+@keyframes pp{from{transform:scale(0)}}@keyframes glow{50%{transform:scale(1.25)}}
+.vbox{position:relative;border-radius:14px;overflow:hidden;background:#000;margin:10px 0}
+.vbox video{width:100%;display:block}
+.vstop{position:absolute;inset:0;background:rgba(10,16,48,.92);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:16px;gap:6px}.vstop[hidden]{display:none}.vstop b{font-size:24px}.vstop .opts button{background:#fff;font-size:18px;padding:8px 12px}
+.intro{text-align:center;padding:26px 0}
+.skilt{display:inline-flex;align-items:center;gap:14px;background:#22314f;border:4px solid #fff;border-radius:16px;padding:10px 24px;text-align:left}
+.skilt .l5{width:52px;height:52px;font-size:32px;line-height:52px}.skilt small{display:block;color:#c9d0f5;font-weight:800;font-size:15px}.skilt b{font:800 48px/1 "Barlow Condensed",sans-serif;letter-spacing:2px}
+.intro h2{font-size:48px;color:var(--gold);margin:18px 0 4px}
+.tid{color:#c9d0f5;font-weight:800}
+.intro .card{text-align:left}.intro .card h3{font-size:28px}
+.plan{margin:10px 0 0;padding-left:28px;font-size:21px}.plan li{margin:6px 0}
+.fin .stempel{display:inline-block;transform:rotate(-8deg);border:6px solid var(--gold);color:var(--gold);font:800 54px/1 "Barlow Condensed",sans-serif;padding:12px 26px;border-radius:14px;animation:stamp .6s cubic-bezier(.2,1.6,.4,1) both}
+.fin .stempel small{display:block;font-size:24px;letter-spacing:3px}
+@keyframes stamp{from{transform:rotate(-8deg) scale(2.6);opacity:0}}
+.big-p{font-size:24px}
+/* meter */
+.meter{position:relative;margin:18px 6px 8px;padding:30px 0 34px}
+.ml{height:12px;border-radius:6px;background:#ddd4bf;overflow:hidden}.ml i{display:block;height:100%;background:linear-gradient(90deg,var(--l5),var(--gold2));transition:width 1s}
+.ms{position:absolute;top:32px;width:14px;height:14px;margin-left:-7px;margin-top:-1px;border-radius:50%;background:#fff;border:3px solid var(--l5);font-size:0}
+.ms.lab{font-size:15px;font-weight:800;color:var(--ink)}.ms.lab::after{content:attr(data-x)}
+.ms.lab{width:auto;height:auto;background:none;border:0;top:52px;margin-left:0;transform:translateX(-50%)}
+.ms.lab.l0{transform:none}.ms.lab.l7{transform:translateX(-100%)}
+.mt{position:absolute;top:0;font-size:30px;transform:translateX(-50%);transition:left 1s cubic-bezier(.3,1.4,.5,1)}
+.md{display:block;text-align:center;margin-top:24px;font-size:18px}.md.pluss{color:var(--ok)}.md.minus{color:var(--no)}
+/* lag kort */
+.lag{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:20px;align-items:start;margin-top:12px}
+@media(max-width:700px){.lag{grid-template-columns:1fr}}
+.prev{background:radial-gradient(circle,#1b1440,#05040c);border-radius:18px;padding:18px 10px;display:grid;justify-items:center;position:sticky;top:70px}
+@media(max-width:700px){.prev{position:static}}
+.prev .rare{width:min(260px,70vw);animation:none}
+.fld{margin:0 0 12px}.fld>b{display:block;font-size:18px;margin-bottom:4px}
+.sw{display:inline-block;width:30px;height:30px;border-radius:50%;vertical-align:middle;border:2px solid rgba(0,0,0,.25)}
+/* plan */
+.mplan{display:grid;gap:10px}.mplan div{background:#f1ecdf;border-radius:14px;padding:12px 16px}.mplan b{font-size:20px}.mplan p,.mplan ul{margin:4px 0 0}
+.kontrakt{background:#fffdf6;border:3px double #c9a227;border-radius:14px;padding:16px 18px;margin:12px 0}
+.sign{font:italic 800 44px/1.2 "Brush Script MT","Segoe Script",cursive;color:#1d3a8a;text-align:center;margin:8px 0}
+.sovn{background:#e8eefc;border-radius:14px;padding:14px 16px;margin-top:12px}.sovn .kl{font-size:26px}.sovn .kl b{font-size:40px;color:#1d3a8a}
+/* modal */
+#modal{position:fixed;inset:0;z-index:70;background:rgba(5,8,25,.8);display:grid;place-items:start center;overflow:auto;padding:20px}#modal[hidden]{display:none}
+.mbox{background:var(--card);color:var(--ink);border-radius:18px;padding:22px;max-width:760px;width:100%;position:relative}
+.mbox h2{font-size:38px}.mbox h3{font-size:26px;margin-top:20px}.mbox .x{position:absolute;right:14px;top:14px}
+.ans div{border-bottom:1px solid var(--line);padding:8px 0}.ans small{color:var(--muted);font-weight:800}.ans b{display:block}.ans p{margin:2px 0}
+.small{font-size:16px}
+.mbox input{border:3px solid #ddd4bf;border-radius:12px;padding:10px;font-size:18px}
+/* tog */
+.tbane{animation:tb 9s linear infinite}@keyframes tb{from{transform:translate(-260px,var(--ty,192px))}to{transform:translate(820px,var(--ty,192px))}}
+.tbane2>g{animation:tb2 6s ease-in-out infinite}@keyframes tb2{0%{transform:translate(-300px,60px)}60%,100%{transform:translate(860px,60px)}}
+
+/* innlogging */
+.laster{min-height:100vh;display:grid;place-items:center;text-align:center;padding:20px;gap:12px;align-content:center}
+.login{position:relative;min-height:100vh;display:grid;place-items:center;padding:24px 16px;overflow:hidden}
+.login>.scene{position:fixed;inset:0;width:100%;height:100%;margin:0;border-radius:0;opacity:.55}
+.lin{position:relative;width:100%;max-width:440px;text-align:center}
+.lin h1{font-size:clamp(56px,14vw,84px);text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.lin .sub{color:#ffe9a8;font-weight:800;margin:0 0 16px}
+.lcard{background:var(--card);color:var(--ink);border-radius:20px;padding:18px;text-align:left;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#ece6d6;border-radius:14px;padding:4px;margin-bottom:14px}
+.tabs button{min-height:48px;color:var(--ink);font-size:19px;border-radius:11px}
+.tabs button[aria-selected=true]{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.lcard label{display:block;font-weight:800;font-size:18px;margin:0 0 12px}
+.lcard input{display:block;width:100%;margin-top:4px;border:3px solid #ddd4bf;border-radius:12px;padding:12px 14px;font-size:20px;background:#fff;color:var(--ink)}
+.lcard input:focus{border-color:var(--l5);outline:none}
+.pw{position:relative;display:block}.pw input{padding-right:84px}.vis{position:absolute;right:6px;top:50%;transform:translateY(-50%);margin-top:2px;min-height:40px;padding:6px 12px;background:#ece6d6;color:var(--ink);font-size:16px}
+.lcard [hidden]{display:none}
+.hint2{font-size:16px;color:var(--muted);margin:0 0 10px;line-height:1.45}
+.lerr{color:var(--no);font-weight:800;min-height:1.2em;margin:4px 0 10px;font-size:18px}
+.lmsg{background:#fff1d6;border-radius:12px;padding:10px 12px;font-weight:700;font-size:17px}
+.lcard .go{width:100%}
+.glemt{color:#dfe4ff;font-size:16px;margin-top:14px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.lagret{font-size:15px;font-weight:800;margin:0 0 6px;color:#9fe3b8}.lagret[data-s=lagrer]{color:#c9d0f5}.lagret[data-s=feil]{color:#ffb4a8}
+.mini-l{position:sticky;top:58px;z-index:4;text-align:right;padding:0 14px;margin:0;height:0;overflow:visible;font-size:13px;opacity:.9}
+.mini-l[data-s=ok]{opacity:0;transition:opacity 1.5s 1s}
+.lbtn{display:inline-block;text-decoration:none;padding:10px 18px;border-radius:12px;margin:6px 0}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+#pack{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#1b1440,#05040c 70%);color:#fff;overflow:hidden;text-align:center;padding:20px}
+#pack[hidden]{display:none}
+#pack .rays{position:absolute;width:160vmax;height:160vmax;left:50%;top:50%;margin:-80vmax 0 0 -80vmax;background:repeating-conic-gradient(from 0deg,rgba(255,215,120,.22) 0 6deg,transparent 6deg 18deg);animation:spin 14s linear infinite;opacity:0;transition:opacity .8s}
+#pack.show .rays{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+#pack .stage{position:relative;display:grid;place-items:center;min-height:420px;width:100%}
+.pk{width:230px;height:320px;border-radius:18px;background:linear-gradient(145deg,#1c7a45,#0d3f23 60%,#c9a227);border:4px solid #e8c766;box-shadow:0 0 40px rgba(232,199,102,.5);display:grid;place-items:center;cursor:pointer;animation:pulse 1.6s ease-in-out infinite}
+.pk b{font:800 40px/1 "Barlow Condensed",sans-serif;letter-spacing:1px}.pk span{display:block;font-size:15px;opacity:.9;margin-top:6px}
+@keyframes pulse{50%{transform:scale(1.04);box-shadow:0 0 70px rgba(232,199,102,.8)}}
+.pk.shake{animation:shake .7s linear}
+@keyframes shake{20%,60%{transform:translateX(-10px) rotate(-3deg)}40%,80%{transform:translateX(10px) rotate(3deg)}100%{transform:scale(1.25);opacity:0}}
+.flash{position:absolute;inset:-50vmax;background:#fff;opacity:0;pointer-events:none}.flash.on{animation:fl .7s ease-out}
+@keyframes fl{0%{opacity:.95}100%{opacity:0}}
+.step{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}.step h3{font:800 clamp(46px,9vw,84px)/1 "Barlow Condensed",sans-serif;margin:14px 0 0;color:#f4d77a}
+.step svg{width:min(260px,60vw);height:auto;border-radius:8px;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.rare{position:relative;width:min(310px,84vw);aspect-ratio:3/4.3;padding:5px;border-radius:24px;clip-path:polygon(0 0,78% 0,100% 13%,100% 100%,0 100%);background:linear-gradient(160deg,#5be3c2,#1f9c84 50%,#5be3c2);filter:drop-shadow(0 0 26px rgba(91,227,194,.55));animation:flip .9s cubic-bezier(.2,1,.3,1) both;transition:transform .15s ease-out;--hx:50%;--hy:30%}
+@keyframes flip{from{transform:perspective(900px) rotateY(180deg) scale(.5);opacity:0}}
+.rare .in{position:relative;height:100%;border-radius:20px;clip-path:polygon(0 0,78% 0,100% 13%,100% 100%,0 100%);overflow:hidden;background:radial-gradient(circle at var(--hx) var(--hy),rgba(255,255,255,.16),transparent 45%),linear-gradient(170deg,#0d4a42,#0a2c2a 70%);display:flex;flex-direction:column;align-items:center;padding:12px 14px 12px}
+.rare .waves{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 20 Q15 8 30 20 T60 20 T90 20 T120 20' fill='none' stroke='%2346d1b0' stroke-opacity='.28' stroke-width='1.4'/%3E%3C/svg%3E");background-size:120px 22px;transform:rotate(-8deg) scale(1.3);animation:wv 6s linear infinite}
+@keyframes wv{to{background-position:120px 0}}
+.rare .streak{position:absolute;left:-30%;top:34%;width:160%;height:26%;transform:rotate(-28deg);background:linear-gradient(90deg,transparent,rgba(255,84,30,.85) 25%,rgba(255,110,40,.95) 50%,rgba(255,84,30,.8) 75%,transparent);filter:blur(3px);opacity:.6;mask-image:repeating-linear-gradient(0deg,#000 0 6px,rgba(0,0,0,.55) 6px 9px)}
+.rare .in::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.3) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3s ease-in-out 1s infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+.rare .rtop,.rare .fig,.rare .nm,.rare .grid{position:relative;z-index:1}
+.rare .rtop{display:flex;justify-content:space-between;width:100%;align-items:flex-start}
+.rare .rside{padding-top:4px;margin-right:18%}
+.rare .nr{font:800 italic 72px/0.8 "Barlow Condensed",sans-serif;color:#f5ecd9;text-align:left;letter-spacing:-1px}.rare .nr small{display:block;font-size:26px;margin-top:6px;letter-spacing:0}
+.rare .fig{width:56%;margin:-30px 0 -6px}.rare .fig svg{width:100%;height:auto;display:block;overflow:visible}
+.rare .fig .body{animation:run .5s ease-in-out infinite alternate}@keyframes run{to{transform:translateY(-4px)}}
+.rare .fig .ball{animation:roll .8s linear infinite}@keyframes roll{to{transform:rotate(360deg)}}
+.rare .fig .speed line{stroke-dasharray:46;animation:dash .7s linear infinite}@keyframes dash{from{stroke-dashoffset:46}to{stroke-dashoffset:-46}}
+.rare .nm{font:800 clamp(24px,6.5vw,30px)/1 "Barlow Condensed",sans-serif;color:#f5ecd9;margin:2px 0 6px;letter-spacing:.5px}
+.rare .grid{margin-top:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;background:rgba(4,24,22,.78);border-radius:10px;overflow:hidden}
+.rare .grid div{display:flex;justify-content:space-between;align-items:baseline;gap:4px;padding:6px 8px;border-right:1px solid rgba(91,227,194,.35);border-bottom:1px solid rgba(91,227,194,.35)}
+.rare .grid div:nth-child(3n){border-right:0}.rare .grid div:nth-child(n+4){border-bottom:0}
+.rare .grid span{font:700 12px/1 "Barlow Condensed",sans-serif;color:#7fe6c9;letter-spacing:.3px}.rare .grid b{font:800 24px/1 "Barlow Condensed",sans-serif;color:#fff}
+.rare .grid b.sm{font-size:17px}
+.kraftline{position:relative;max-width:330px;margin:14px auto 0;font-size:15px;color:#e9f6f1}.kraftline b{color:#7fe6c9}
+.forkl{position:relative;margin:4px 0 0;font-size:12px;opacity:.65}
+.spark{position:absolute;width:8px;height:8px;border-radius:50%;background:#f9e7a1;box-shadow:0 0 10px #f4d77a;animation:sp 1.6s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+#pack .ctrl{position:relative;margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#pack .mute{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.15);color:#fff}
+#pack .ctrl button{background:#f4d77a;color:#1a1033}#pack .skip{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.15);color:#fff}
+
+.rare.gull{background:linear-gradient(160deg,#fff3b0,#c9a227 50%,#fff3b0);filter:drop-shadow(0 0 30px rgba(244,215,122,.7))}
+.rare.gull .in{background:radial-gradient(circle at var(--hx) var(--hy),rgba(255,255,255,.2),transparent 45%),linear-gradient(170deg,#4a3a0d,#1d1606 70%)}
+.klubbh{color:#fff;padding:10px 28px;border-radius:12px}
+#pack .rare{margin:0 auto}.rare .grid b.sm{font-size:15px}.rare .grid span{font-size:11px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="splash" hidden></div>
+<div id="modal" hidden></div>
+<div id="pack" hidden role="dialog" aria-modal="true" aria-label="Pakkeåpning"><div class="rays"></div><div class="flash"></div><button class="skip" data-p="skip">Hopp over</button><button class="mute" data-p="mute">🔊 Lyd på</button><div class="stage" id="stage"></div></div>
+<script>
+/* ================= INNHOLD: LINJE 5 ================= */
+const SPILLERE={
+ pacho:{navn:'Willian Pacho',land:'Ecuador',flagg:'ec',klubb:'PSG',posisjon:'Midtstopper',kortpos:'MS',nummer:'51',fot:'Venstre',farger:['#0b2a5b','#da291c'],hud:2,har:0,
+  celler:[['CL','2','Champions League-titler'],['LIGUE 1','2','Seriemester i Frankrike'],['BELGIA','1','Seriemester i Belgia'],['NR','51','Draktnummer'],['FOT','V','Venstre fot'],['LAND','ECU','Ecuador']],
+  kraft:'Disiplin',kraftTekst:'Læreren hans: «Mange har mer talent. Men de har ikke disiplin.»'},
+ king:{navn:'Joshua King',land:'Norge',flagg:'no',klubb:'Romsås IL',posisjon:'Spiss',kortpos:'SP',nummer:'',fot:'',farger:['#7a1020','#f2c14e'],hud:1,har:1,
+  celler:[['START','ROM','Startet i Romsås IL'],['PL-MÅL','16','Mål i Premier League 2016–2017'],['UTD','16','Alder da han flyttet til Manchester United'],['FØDT','1992','Født i 1992'],['POS','SP','Spiss'],['LAND','NOR','Norge']],
+  kraft:'Aldri gi opp',kraftTekst:'Fikk nesten ikke spille i Manchester United. Ble likevel stjerne i Premier League.'},
+ nuno:{navn:'Nuno Mendes',land:'Portugal',flagg:'pt',klubb:'PSG',posisjon:'Venstreback',kortpos:'VB',nummer:'25',fot:'Venstre',farger:['#0b2a5b','#da291c'],hud:2,har:0,
+  celler:[['CL','2','Champions League-titler'],['LIGUE 1','5','Seriemester i Frankrike'],['NATIONS','1','Nations League med Portugal'],['NR','25','Draktnummer'],['FOT','V','Venstre fot'],['LAND','POR','Portugal']],
+  kraft:'Fart',kraftTekst:'Treneren kaller ham «et fly».'}
+};
+
+const STASJONER=[
+/* ---------- 1 STOVNER ---------- */
+{id:'stovner',navn:'Stovner',tittel:'Drømmen',dag:'Tirsdag',min:40,
+ plan:['Lag ditt eget spillerkort','4 nye ord','To sannheter om å bli proff','Skriv om drømmen din'],
+ steg:[
+ {k:'stovner-01',type:'les',bilde:'stovner',tittel:'Hei!',t:`Velkommen til Fotballskolen.
+Jeg har hørt at du vil bli like god som Willian Pacho.
+Du er midtstopper. Akkurat som ham.
+Her skal du finne ut hva som skal til for å bli proff.`},
+ {k:'stovner-02',type:'les',bilde:'linje',tittel:'Reisen din',t:`Du skal reise med linje 5.
+Reisen starter her på Stovner. Hver stasjon har en ny historie og nye oppgaver.
+Endestasjonen er Paris. Der spiller Willian.
+Du må gjøre ferdig én stasjon før du kan reise videre.`},
+ {k:'stovner-03',type:'lagkort'},
+ {k:'stovner-04',type:'ord',ord:[['drøm','Noe du ønsker deg veldig mye.'],['talent','At du er flink til noe nesten av deg selv.'],['disiplin','At du gjør jobben, også når du ikke har lyst.'],['plan B','En reserveplan. Den bruker du hvis plan A ikke går.']]},
+ {k:'stovner-05',type:'les',tittel:'To sannheter',t:`Nå får du to sannheter om å bli proff.
+Den første er tøff.
+Den andre gir håp.`},
+ {k:'stovner-06',type:'gjett',q:'Tenk deg 100 unge talenter i en stor klubb. Hvor mange av dem spiller på toppnivå ti år senere?',a:['50','20','4']},
+ {k:'stovner-07',type:'odds'},
+ {k:'stovner-08',type:'les',bilde:'jord',tittel:'Sannhet nummer 2: Noen klarer det',t:`Willian vokste opp i en fattig by i Ecuador. Han spilte fotball på en bane av jord.
+Joshua King vokste opp på Romsås. Det er bare to stopp fra Stovner med linje 5.
+Begge ble proffer.`},
+ {k:'stovner-09',type:'les',tag:'EKTE HISTORIE',tittel:'Hva var forskjellen?',t:`Læreren til Willian husker ham godt. Han sa:
+«Mange gutter har talent. Noen har mer talent enn Willian. Men de har ikke disiplin.»
+Talent får du. Disiplin kan du trene på. Hver eneste dag.
+Det er det denne reisen handler om.`},
+ {k:'stovner-10',type:'mc',q:'Hva sa læreren var forskjellen på Willian og de andre?',a:['Han hadde dyre fotballsko','Han hadde disiplin','Han var heldig'],r:1,forkl:'Disiplin betyr at du gjør jobben, også når du ikke har lyst.'},
+ {k:'stovner-11',type:'mc',q:'Hvor mange av 100 talenter kom til toppnivået i studien?',a:['4','40','90'],r:0,forkl:'Bare 4 av 100. Derfor trenger alle både disiplin og en plan B.'},
+ {k:'stovner-12',type:'skriv',id:'drom',q:'Hva er drømmen din?',start:'Drømmen min er å ',chips:['bli proff','spille i PSG','spille for landslaget','bli den beste midtstopperen'],min:4},
+ {k:'stovner-13',type:'skriv',id:'tjue',q:'Tenk deg at du er 20 år. Alt har gått bra. Hva gjør du da?',start:'Når jeg er 20 år, ',chips:['spiller jeg fotball','trener jeg hver dag','bor jeg i','har jeg en god jobb'],min:6}
+ ]},
+/* ---------- 2 ROMMEN ---------- */
+{id:'rommen',navn:'Rommen',tittel:'Willian, del 1',dag:'Tirsdag',min:40,
+ plan:['Åpne samlekortet til Willian','4 nye ord','Les om Willian som barn','Svar på 3 spørsmål','Skriv'],
+ steg:[
+ {k:'rommen-01',type:'kort',spiller:'pacho'},
+ {k:'rommen-02',type:'ord',ord:[['Ecuador','Et land i Sør-Amerika.'],['prøvespill','Når du trener med en klubb for å vise hva du kan.'],['rektor','Sjefen på en skole.'],['takknemlig','Når du er glad for at noen hjalp deg.']]},
+ {k:'rommen-03',type:'les',bilde:'jord',tittel:'Gata i Quinindé',t:`Willian Pacho ble født i 2001. Han vokste opp i byen Quinindé i Ecuador.
+Husene i gata var små. Mange hadde tak av blikk.
+Mammaen hans vasket klær i elva.
+Willian spilte fotball på en bane av jord. Det var ikke kunstgress der.`},
+ {k:'rommen-04',type:'gjett',q:'Hva tror du Willian ville bli da han var liten?',a:['Fotballproff','Sjømann eller politi','Lærer']},
+ {k:'rommen-05',type:'les',tittel:'Ikke fotball først',t:`Han ville bli sjømann eller politi! Han likte uniformer.
+Men han elsket fotball enda mer. Han spilte i gata nesten hver ettermiddag.
+Da han var 12 år, begynte han i klubben Huracán i hjembyen.`},
+ {k:'rommen-06',type:'les',tag:'EKTE HISTORIE',tittel:'Eleven Willian',t:`Willian likte ikke å skrive. Han var ikke den flinkeste eleven.
+Men læreren hans sier at han var høflig, snill og jobbet hardt.
+Han havnet ikke i trøbbel.
+Og han drømte om fotball hele tiden.`},
+ {k:'rommen-07',type:'les',bilde:'klasse',tittel:'Rektoren som sa ja',t:`Da Willian var 13 år, kom en stor klubb til en by i nærheten. Klubben het Independiente del Valle. De skulle se etter talenter.
+Men det var skoledag. Willian måtte ha fri for å dra.
+Søsteren hans gikk til skolen og spurte rektoren.`},
+ {k:'rommen-08',type:'gjett',q:'Hva tror du skolen sa?',a:['Alle lærerne sa ja','Noen lærere sa nei, men rektoren sa ja','Willian dro uten å spørre']},
+ {k:'rommen-09',type:'les',tittel:'Han fikk sjansen',t:`Noen av lærerne var redde for at Willian skulle gå glipp av skolen. Men rektoren sa ja. Han trodde på Willian.
+Willian dro på prøvespill. Han var stor, sterk og rask. Klubben ville ha ham.
+Skolen sendte papirene hans videre. Da kunne han fortsette på skolen, selv om han flyttet.
+Willian har sagt at han skylder skolen mye.`},
+ {k:'rommen-10',type:'les',tittel:'Et nei',t:`Men veien var ikke rett fram.
+Da Willian var 15 år, prøvespilte han for Liga de Quito. Det er en av de største klubbene i Ecuador.
+De sa nei. Willian var skuffet. Men han ga ikke opp.
+Noen måneder senere startet han i Independiente del Valle. Han flyttet hjemmefra.`},
+ {k:'rommen-11',type:'les',bilde:'klasse',tittel:'En skole i klubben',t:`Independiente del Valle har sin egen skole. Alle de unge spillerne må gå på skolen.
+Klubben vet at ikke alle blir proffer.
+Men skolen hjelper også dem som blir proffer. En proff må forstå kontrakter, lære språk og ta smarte valg.`},
+ {k:'rommen-12',type:'mc',q:'Hvem sa ja til at Willian fikk fri for å prøvespille?',a:['Rektoren','Politiet','Ingen'],r:0,forkl:'Rektoren trodde på Willian.'},
+ {k:'rommen-13',type:'mc',q:'Hva skjedde da Willian prøvespilte for Liga de Quito?',a:['De sa nei','Han ble kaptein','Han scoret tre mål'],r:0,forkl:'De sa nei. Men Willian ga ikke opp.'},
+ {k:'rommen-14',type:'mc',q:'Hvorfor må spillerne i klubben gå på skole?',a:['Fordi det er gøy med lekser','Fordi ikke alle blir proffer, og proffer trenger også skole','Fordi treneren er lærer'],r:1,forkl:'Skolen er plan B. Og plan A trenger skolen også.'},
+ {k:'rommen-15',type:'skriv',id:'troren',q:'Rektoren trodde på Willian. Hvem tror på deg?',start:'En som tror på meg, er ',chips:['læreren min','treneren min','en venn','familien min'],min:5,valgfri:true}
+ ]},
+/* ---------- 3 ROMSÅS ---------- */
+{id:'romsas',navn:'Romsås',tittel:'Gutten fra Romsås',dag:'Tirsdag',min:35,
+ plan:['Åpne samlekortet til Joshua King','4 nye ord','Les om en proff fra nabolaget','Svar på 3 spørsmål','Skriv'],
+ steg:[
+ {k:'romsas-01',type:'kort',spiller:'king'},
+ {k:'romsas-02',type:'ord',ord:[['Premier League','Den øverste ligaen i England.'],['landslag','Laget som spiller for hele landet.'],['A-lag','Det beste laget i en klubb. Ikke juniorlaget.'],['gi tilbake','Å hjelpe andre, slik noen hjalp deg.']]},
+ {k:'romsas-03',type:'les',bilde:'linje',tittel:'To stopp unna',t:`Joshua King er født i 1992. Han vokste opp på Romsås.
+Fra Stovner tar du linje 5. Først Rommen. Så Romsås. Bare to stopp.
+Joshua begynte i Romsås IL da han var seks år.`},
+ {k:'romsas-04',type:'gjett',q:'Joshua var veldig god. Hvilken klubb tror du ville ha ham da han var 15 år?',a:['Vålerenga','Manchester United','Begge to']},
+ {k:'romsas-05',type:'les',tittel:'Til England',t:`Begge to!
+Først gikk han til Vålerenga. Så ville Manchester United ha ham. Chelsea ville også se på ham.
+Joshua valgte United. Da han var 16 år, flyttet han til England. Mammaen hans ble med.`},
+ {k:'romsas-06',type:'gjett',q:'Ble Joshua en stjerne i Manchester United?',a:['Ja, med en gang','Nei, det gikk ikke']},
+ {k:'romsas-07',type:'les',tittel:'Det gikk ikke',t:`Nei. Han spilte bare to kamper for A-laget i United.
+Det var tungt. Drømmen var å slå gjennom i den store klubben.
+Mange ville gitt opp. Joshua jobbet videre. Han spilte for andre klubber i England.`},
+ {k:'romsas-08',type:'les',bilde:'stadion',tittel:'Stjerne i Premier League',t:`I 2015 kom Joshua til Bournemouth. Treneren der krevde full innsats på hver eneste trening.
+Sesongen 2016–2017 scoret Joshua 16 mål i Premier League.
+Han har også spilt mange kamper for Norges landslag.`},
+ {k:'romsas-09',type:'les',bilde:'stovner',tag:'EKTE HISTORIE',tittel:'Tilbake på Stovner',t:`I 2021 kom Joshua tilbake. Han holdt en gratis fotballskole på Stovner. 200 barn var med.
+Joshua mener at alle barn skal få spille, også de som ikke har mye penger.
+Han ville at flere skal få sjansen til å nå drømmene sine.`},
+ {k:'romsas-10',type:'mc',q:'Hvor vokste Joshua King opp?',a:['Romsås','Bergen','London'],r:0,forkl:'Romsås. To stopp fra Stovner.'},
+ {k:'romsas-11',type:'mc',q:'Hvor mange kamper spilte han for A-laget i Manchester United?',a:['200','To','Ingen'],r:1,forkl:'Bare to. Men han ga ikke opp.'},
+ {k:'romsas-12',type:'mc',q:'Hvor mange mål scoret han i Premier League i 2016–2017?',a:['1','16','60'],r:1,forkl:'16 mål. Etter mange år med hard jobb.'},
+ {k:'romsas-13',type:'skriv',id:'king',q:'Joshua ble ikke stjerne i United. Hva gjorde han da?',start:'Han ',chips:['ga ikke opp','jobbet videre','byttet klubb','trente hardt'],min:4},
+ {k:'romsas-14',type:'skriv',id:'king2',q:'Tenk deg at du er Joshua. Hva ville du sagt til en 13-åring på Stovner?',start:'Jeg ville sagt: ',chips:['Ikke gi opp','Gå på trening','Hør på treneren','Ta skolen på alvor'],min:5}
+ ]},
+/* ---------- 4 GRORUD ---------- */
+{id:'grorud',navn:'Grorud',tittel:'Nuno Mendes',dag:'Onsdag',min:50,
+ plan:['Åpne samlekortet til Nuno','4 nye ord','Se to filmer','Les om Nuno','Svar på spørsmål'],
+ steg:[
+ {k:'grorud-01',type:'kort',spiller:'nuno'},
+ {k:'grorud-02',type:'ord',ord:[['speider','En som leter etter unge talenter for en klubb.'],['akademi','En fotballskole i en stor klubb.'],['back','En forsvarer ute på siden. Vi sier «bekk».'],['skade','Når noe i kroppen er ødelagt, og du må bli frisk.']]},
+ {k:'grorud-03',type:'video',id:'v1',src:'media/mendes-v1.mp4',tittel:'Film 1: Mannen som fulgte etter',stopp:{t:40.75,q:'Hvem tror du mannen er?',a:['En tyv','Naboen','En speider fra en fotballklubb']}},
+ {k:'grorud-04',type:'mc',q:'Hvor vokste Nuno opp?',a:['Sintra','Paris','Madrid'],r:0,forkl:'Sintra ligger like ved Lisboa i Portugal.'},
+ {k:'grorud-05',type:'mc',q:'Hvem var mannen som fulgte etter Nuno?',a:['En tyv','En speider fra Sporting','En lærer'],r:1,forkl:'En speider. Han hadde sett at Nuno hadde talent.'},
+ {k:'grorud-06',type:'les',tittel:'Nesten sendt hjem',t:`Nuno begynner i Sporting. Alt er nytt. De andre guttene er flinke. Treningene er harde.
+Etter bare noen måneder er Nuno nær ved å bli sendt hjem.`},
+ {k:'grorud-07',type:'gjett',q:'Hva tror du Nuno gjør?',a:['Han gir opp','Han jobber enda hardere','Han bytter til en annen idrett']},
+ {k:'grorud-08',type:'les',tittel:'Han ga ikke opp',t:`Nuno ga ikke opp.
+En av trenerne hans har fortalt hvordan Nuno var. Han likte å lære. Han jobbet hardt. Og han var alltid høflig mot andre.
+Nuno fikk bli i Sporting. Han ble bedre og bedre.`},
+ {k:'grorud-09',type:'video',id:'v2',src:'media/mendes-v2.mp4',tittel:'Film 2: Fra angriper til back'},
+ {k:'grorud-10',type:'mc',q:'Hvilken posisjon spilte Nuno da han var liten?',a:['Keeper','Midtbane','Spiss'],r:1,forkl:'Han spilte på midtbanen og likte å angripe.'},
+ {k:'grorud-11',type:'mc',q:'Hva sa treneren Luis Enrique til Nuno?',a:['Du må skyte mer','Du må forsvare bedre','Du må løpe saktere'],r:1,forkl:'«Du må forsvare bedre. Da får du lov til å angripe.»'},
+ {k:'grorud-12',type:'les',tag:'ET STILLE KAPITTEL',tittel:'Pappa ville vært stolt',t:`Dette kapittelet handler om familien til Nuno.
+Pappaen til Nuno ble alvorlig syk. Han døde mens Nuno var tenåring.
+Nuno savnet pappa. Han tenkte mye på ham.
+Etter de første kampene på A-laget sa Nuno: «Pappa ville vært stolt av meg.»
+Mamma var også viktig for Nuno. Hun var der da han skrev under en ny kontrakt. Hun gråt av glede.
+Nuno spiller ikke bare for seg selv. Han spiller for familien sin.`},
+ {k:'grorud-13',type:'skriv',id:'spillerfor',q:'Hvem spiller du for?',start:'Jeg spiller for ',chips:[],min:3,valgfri:true,hint:'Du kan skrive, eller du kan trykke «Hopp over». Det du skriver, er bare for deg og læreren din.'},
+ {k:'grorud-14',type:'les',tittel:'To minutter før midnatt',t:`Nuno er 19 år. Store klubber vil ha ham.
+Det er siste dag klubbene kan kjøpe spillere. Klokka går.
+Nuno skriver under for PSG. Klokka er 23.58. Bare to minutter før det var for sent!
+I Paris trener han med Messi, Neymar og Mbappé.`},
+ {k:'grorud-15',type:'les',tittel:'Ti måneder borte',t:`I april 2023 skader Nuno seg bak på låret. Han må opereres.
+Han er borte i ti måneder. Han trener for å bli frisk. Dag etter dag. Alene.
+Det er lett å bli lei. Men Nuno gir ikke opp.
+I februar 2024 er han tilbake på banen.`},
+ {k:'grorud-16',type:'les',bilde:'stadion',tittel:'«Forsvar bedre»',t:`Treneren Luis Enrique sier til Nuno: «Du må forsvare bedre. Da skal du få frihet til å angripe.»
+Nuno hører på treneren. Han øver på å forsvare.
+I 2025 vinner PSG Champions League. Nuno er med.
+Mange mener at Nuno er den beste venstrebacken i verden. Men Nuno liker ikke å si at han er best.`},
+ {k:'grorud-17',type:'mc',q:'Hvor lenge var Nuno skadet?',a:['Ti dager','Ti måneder','Ti år'],r:1,forkl:'Ti måneder. Han trente seg tilbake.'},
+ {k:'grorud-18',type:'skriv',id:'nuno',q:'Hva kan du lære av Nuno?',start:'Jeg kan lære at ',chips:['man ikke skal gi opp','man skal høre på treneren','man kan lære en ny posisjon'],min:5}
+ ]},
+/* ---------- 5 AMMERUD ---------- */
+{id:'ammerud',navn:'Ammerud',tittel:'Tren som en proff',dag:'Onsdag',min:40,
+ plan:['4 nye ord','Hva forskerne vet om trening','Lag din egen treningsuke','Svar på 3 spørsmål'],
+ steg:[
+ {k:'ammerud-01',type:'ord',ord:[['forsker','En som finner ut ting med tester og tall.'],['løkkefotball','Fotball for gøy med venner, uten trener.'],['svak fot','Foten du ikke skyter så godt med.'],['trenbar','At du hører på treneren og prøver det han sier.']]},
+ {k:'ammerud-02',type:'les',tag:'FORSKNING',tittel:'Spill, spill, spill',t:`Forskere har spurt mange proffer: Hva gjorde dere da dere var barn?
+De som ble proffer, spilte mye fotball for gøy. På løkka, i skolegården og i ballbingen. Uten trener.
+Hvorfor hjelper det? Du må ta mange valg hele tiden. Hvor skal ballen? Hvem er fri? Slik lærer du å lese spillet.`},
+ {k:'ammerud-03',type:'les',bilde:'stovner',tittel:'Din løkke',t:`På Stovner har du ballbinger mellom blokkene. Du har kunstgress bak senteret.
+Det er din løkke.
+Hver gang du spiller der med venner, trener du hodet og beina.`},
+ {k:'ammerud-04',type:'gjett',q:'Hva tror du gjør deg til en bedre spiller?',a:['100 skudd med den gode foten','30 skudd med den svake foten','Å se 100 mål på YouTube']},
+ {k:'ammerud-05',type:'les',tag:'FORSKNING',tittel:'Øv på det du ikke kan',t:`Mest sannsynlig de 30 skuddene med den svake foten.
+Når du øver på det du ikke kan, lærer kroppen og hjernen noe nytt. Det føles tungt. Du bommer ofte. Men det er slik du blir bedre.
+Willian og Nuno skyter begge med venstre. Treneren deres vil at alle skal øve med den svake foten også.`},
+ {k:'ammerud-06',type:'les',tag:'FORSKNING',tittel:'Hvor mye trener de beste?',t:`Unge spillere i store klubber i Europa trener ofte rundt 10 timer i uka med trener.
+Mer er ikke alltid bedre. Spillere som bare driver med én idrett fra de er små, blir oftere skadet.
+Det beste er å trene med laget, spille for gøy og gjerne drive med en annen idrett også.`},
+ {k:'ammerud-07',type:'les',tag:'FORSKNING',tittel:'Trenbar',t:`Forskere har sett på hodet til de beste. De har tre ting til felles.
+De gjør jobben, også når den er kjedelig.
+De hører på treneren og prøver det han sier.
+Og de har tro på seg selv.`},
+ {k:'ammerud-08',type:'gjett',q:'Treneren sier: «Du må bli bedre i duellene.» Hva gjør en proff?',a:['Blir sur','Sier at treneren tar feil','Spør hvordan og begynner å øve']},
+ {k:'ammerud-09',type:'trening'},
+ {k:'ammerud-10',type:'mc',q:'Hva gjorde proffene mye av da de var barn?',a:['Spilte fotball for gøy med venner','Så på TV','Løftet vekter'],r:0,forkl:'Løkkefotball lærer deg å lese spillet.'},
+ {k:'ammerud-11',type:'mc',q:'Hvorfor skal du øve med den svake foten?',a:['Fordi det er lett','Fordi du blir bedre når du øver på det du ikke kan','Fordi treneren er slem'],r:1,forkl:'Det som er vanskelig, er det som gjør deg bedre.'},
+ {k:'ammerud-12',type:'mc',q:'Hva betyr det å være trenbar?',a:['At du alltid vinner','At du hører på treneren og prøver det han sier','At du trener alene'],r:1,forkl:'Nuno hørte på Luis Enrique. Og ble bedre.'}
+ ]},
+/* ---------- 6 KALBAKKEN ---------- */
+{id:'kalbakken',navn:'Kalbakken',tittel:'Søvn og mat',dag:'Onsdag',min:35,
+ plan:['4 nye ord','Søvn er hemmelig trening','Mat er drivstoff','Regn ut leggetiden din','Svar på 3 spørsmål'],
+ steg:[
+ {k:'kalbakken-01',type:'ord',ord:[['energi','Krefter til å løpe og tenke.'],['protein','Byggesteiner til musklene. Finnes i kylling, fisk, egg og bønner.'],['karbohydrater','Drivstoff til kroppen. Finnes i ris, pasta, poteter og brød.'],['oppvarming','Øvelser før trening, så du ikke blir skadet.']]},
+ {k:'kalbakken-02',type:'gjett',q:'Du trener hardt. Når blir musklene sterkere?',a:['Mens du trener','Mens du sover og hviler','Mens du spiser godteri']},
+ {k:'kalbakken-03',type:'les',bilde:'natt',tag:'FORSKNING',tittel:'Søvn er hemmelig trening',t:`Musklene blir sterkere mens du sover. Da reparerer kroppen seg selv.
+Leger sier at tenåringer trenger 8 til 10 timer søvn hver natt.
+En studie spurte unge idrettsutøvere hvor mye de sov. De som sov mindre enn 8 timer, hadde nesten dobbelt så ofte vært skadet.`},
+ {k:'kalbakken-04',type:'sovn'},
+ {k:'kalbakken-05',type:'les',tag:'FORSKNING',tittel:'Mat er drivstoff',t:`Kroppen din er som en bil. Den trenger drivstoff.
+Karbohydrater gir energi. Proteiner bygger musklene.
+Frukt og grønnsaker holder deg frisk. Og drikk vann før, under og etter trening.
+Ingen mat er forbudt. Men brus, chips og godteri gir ikke energi som varer.`},
+ {k:'kalbakken-06',type:'valg',id:'mat',mini:true,bilde:'senter',tittel:'Etter trening',scene:`Trening er ferdig. Du er sulten. Du går innom Stovner senter.
+Du har 50 kroner.`,
+  a:[{t:'Brus og chips',e:0,fb:'Smaker godt. Men kroppen får lite av det den trenger etter trening. Greit av og til, ikke hver dag.'},
+     {t:'En banan, en yoghurt og en flaske vann',e:2,fb:'Perfekt! Karbohydrater, protein og vann. Musklene får det de trenger.'},
+     {t:'Ingenting. Jeg spiser middag senere.',e:1,fb:'Greit hvis middagen kommer snart. Kroppen henter seg raskest inn hvis du spiser litt etter trening.'}]},
+ {k:'kalbakken-07',type:'les',tag:'FORSKNING',tittel:'Hold deg hel',t:`Skader er det verste for en fotballspiller.
+Men mange skader kan unngås. FIFA har laget en oppvarming som heter 11+. Den tar omtrent 20 minutter.
+Lag som brukte 11+, fikk omtrent 30 prosent færre skader. Det er nesten en tredjedel!`},
+ {k:'kalbakken-08',type:'mc',q:'Hvor mange timer søvn trenger en tenåring?',a:['5 til 6 timer','8 til 10 timer','12 til 14 timer'],r:1,forkl:'8 til 10 timer hver natt.'},
+ {k:'kalbakken-09',type:'mc',q:'Hva gir kroppen best energi før en kamp?',a:['Pasta med kylling','Chips og brus','Ingenting'],r:0,forkl:'Pasta gir karbohydrater. Kylling gir protein.'},
+ {k:'kalbakken-10',type:'mc',q:'Hva er 11+?',a:['Et lag med 11 spillere','En oppvarming som gir færre skader','En ny fotballsko'],r:1,forkl:'11+ ga omtrent 30 prosent færre skader.'}
+ ]},
+/* ---------- 7 RØDTVET: GODE VALG ---------- */
+{id:'rodtvet',navn:'Rødtvet',tittel:'Gode valg',dag:'Torsdag',min:60,stor:true,
+ plan:['Et triks fra forskningen','6 tøffe valg på Stovner','Hva ville Willian gjort?','Lag dine egne hvis–så-planer'],
+ steg:[
+ {k:'rodtvet-01',type:'les',bilde:'stovner',tittel:'Valgene dine',t:`Hver dag tar du valg. Mange er små. Noen er store.
+Små valg blir til vaner. Vaner blir til den du er.
+Ingen kan ta valgene for deg. Ikke treneren. Ikke læreren. Bare du.
+Nå skal du møte seks situasjoner på Stovner. Noen er tøffe.`},
+ {k:'rodtvet-02',type:'les',tag:'FORSKNING',tittel:'Et triks: Hvis–så',t:`Forskere har funnet et triks som hjelper. Det heter en hvis–så-plan.
+Du bestemmer på forhånd hva du skal gjøre:
+«Hvis kompisene sier dropp trening, så sier jeg: Vi ses etterpå.»
+Da trenger du ikke tenke når det skjer. Du bare gjør det.
+Forskerne har testet dette på mange mennesker, også elever. De som lagde hvis–så-planer, klarte oftere å gjøre det de hadde bestemt seg for.`},
+ {k:'rodtvet-03',type:'mc',q:'Hva er en hvis–så-plan?',a:['En plan du lager på forhånd: Hvis noe skjer, så gjør jeg dette','En plan for ferien','En plan treneren lager'],r:0,forkl:'Du bestemmer på forhånd. Da er det lettere når det skjer.'},
+ {k:'rodtvet-04',type:'les',bilde:'linje',tittel:'Drømmemåleren',t:`Nå kommer seks valg.
+Under hvert valg ser du toget ditt på linje 5.
+Gode valg tar deg nærmere Paris. Dårlige valg tar deg tilbake mot Stovner.
+Det finnes ikke alltid ett riktig svar. Tenk deg om.`},
+ {k:'rodtvet-05',type:'valg',id:'d1',bilde:'tbane',tittel:'1. Linje 5 eller senteret?',
+  scene:`Det er tirsdag. Du sitter på linje 5 på vei hjem fra skolen.
+Treningen starter klokka 18.
+Kompisene dine skal henge på Stovner senter.
+«Bli med da! Dropp trening for én gang.»`,
+  a:[{t:'Jeg blir med på senteret.',e:-1,fb:'Gøy der og da. Men treneren ser hvem som ikke kommer. Én gang blir fort to.'},
+     {t:'Jeg går på trening og møter dem etterpå.',e:2,fb:'Sterkt. Du får både trening og venner. Det handler om rekkefølgen.'},
+     {t:'Jeg spør om de vil bli med på trening.',e:2,fb:'Kult! Kanskje noen av dem begynner å spille. Gode venner gjør deg bedre.'}],
+  twist:{scene:`Neste dag ler en av kompisene.
+«Du blir aldri proff uansett. Hvorfor gidder du?»`,
+   a:[{t:'Han har sikkert rett. Jeg slutter.',e:-2,fb:'Ikke la én setning stoppe deg. Ingen vet hvem som blir proff når de er 13. Men alle som ble proff, fortsatte å trene.'},
+      {t:'Jeg ler med og går på trening likevel.',e:1,fb:'Smart. Du trenger ikke krangle. Du viser det med det du gjør.'},
+      {t:'Jeg sier: «Kanskje ikke. Men jeg vil prøve.»',e:2,fb:'Modig og ærlig. Sånn svarer en kaptein.'}]},
+  hvem:'Willian',ekte:{tag:'EKTE HISTORIE',t:`Læreren til Willian sier at andre gutter hadde mer talent. Men Willian hadde disiplin.
+Han jobbet hardt, også når ingen så på. Han fortsatte, år etter år.`},
+  plan:{hvis:'Hvis kompisene sier at jeg skal droppe trening,',sa:['sier jeg: «Vi ses etter trening.»','spør jeg om de vil bli med.']}},
+ {k:'rodtvet-06',type:'valg',id:'d2',bilde:'natt',tittel:'2. Kvelden før kampen',
+  scene:`Det er fredag kveld. I morgen klokka 10 har dere kamp.
+Du ligger i senga med mobilen.
+Gruppechatten er full av meldinger og videoer.
+Klokka er 23.30.`,
+  a:[{t:'Jeg ser videoer til klokka to.',e:-2,fb:'Da får du bare noen få timer søvn. Du blir trøtt og treg i kampen.'},
+     {t:'Bare ti minutter til.',e:0,fb:'Ti minutter blir ofte en time. Bestem et klokkeslett, og hold det.'},
+     {t:'Jeg sier god natt og legger mobilen langt unna senga.',e:2,fb:'Sterkt! Du er klar i morgen. Søvn er hemmelig trening.'}],
+  twist:{scene:`Tenk deg at du sov for lite.
+Treneren setter deg på benken.`,
+   a:[{t:'Jeg er sur og sier at treneren er urettferdig.',e:-1,fb:'Treneren valgte de som var mest klare. Neste gang kan det være deg.'},
+      {t:'Jeg heier på laget og er klar når jeg får sjansen.',e:2,fb:'Bra! Treneren ser holdningen din.'},
+      {t:'Jeg spør treneren etterpå hva jeg må gjøre for å spille.',e:2,fb:'Proffens spørsmål. Da vet du hva du skal jobbe med.'}]},
+  hvem:'en proff',ekte:{tag:'FORSKNING',t:`Leger sier at tenåringer trenger 8 til 10 timer søvn.
+En studie fant at unge utøvere som sov mindre enn 8 timer, nesten dobbelt så ofte hadde vært skadet.`},
+  plan:{hvis:'Hvis klokka er 22.30 og jeg fortsatt er på mobilen,',sa:['legger jeg den til lading utenfor rommet.','setter jeg den på flymodus.']}},
+ {k:'rodtvet-07',type:'valg',id:'d3',bilde:'klasse',tittel:'3. Den vanskelige teksten',
+  scene:`Det er norsk på skolen.
+Læreren deler ut en tekst. Den er lang og vanskelig.
+Noen på bakerste rad tuller.
+«Bare gi opp. Det er kjedelig uansett.»`,
+  a:[{t:'Jeg gir opp og tuller med dem.',e:-2,fb:'Da går timen bort. Og neste tekst blir like vanskelig.'},
+     {t:'Jeg leser bare overskriften og later som.',e:-1,fb:'Da ser det ut som du jobber. Men hodet ditt trener ikke.'},
+     {t:'Jeg leser så godt jeg kan og spør læreren om hjelp.',e:2,fb:'Det er akkurat det proffer gjør. De ber om hjelp når noe er vanskelig. Lesing er trening for hodet.'}],
+  twist:{scene:`En uke senere får du tilbake en prøve.
+Det gikk dårlig.`,
+   a:[{t:'Jeg er dårlig på skolen. Jeg gir opp.',e:-2,fb:'Én prøve sier ikke hvem du er. Den sier hva du skal øve på.'},
+      {t:'Jeg skylder på læreren.',e:-1,fb:'Det er lett. Men det gjør deg ikke bedre.'},
+      {t:'Jeg spør læreren hva jeg skal øve på.',e:2,fb:'Sånn blir du bedre. Akkurat som på trening.'}]},
+  hvem:'Willian',ekte:{tag:'EKTE HISTORIE',t:`Willian likte ikke å skrive. Han var ikke den flinkeste eleven.
+Men skolen hjalp ham. Da han flyttet til klubben, sendte skolen papirene hans videre, så han kunne fortsette å lære.
+Willian har sagt at han skylder skolen mye.`},
+  plan:{hvis:'Hvis en tekst er vanskelig,',sa:['leser jeg én setning om gangen.','trykker jeg på «Les høyt».','spør jeg læreren om hjelp.']}},
+ {k:'rodtvet-08',type:'valg',id:'d4',bilde:'bane',tittel:'4. Snus etter trening',
+  scene:`Trening er ferdig.
+En eldre gutt på laget tar fram en snusboks.
+«Vil du ha? Alle gjør det. Du blir rolig av det.»`,
+  a:[{t:'Jeg prøver én gang.',e:-2,fb:'Nikotin er svært avhengighetsskapende. Unge blir lettere avhengige enn voksne. Og det er 18 års aldersgrense.'},
+     {t:'Nei takk.',e:2,fb:'Bra. Kort og greit. Du trenger ikke forklare deg.'},
+     {t:'Nei. Jeg skal bli proff.',e:2,fb:'Sterkt! Du vet hva du vil.'}],
+  twist:{scene:`Han gir seg ikke.
+«Kom igjen. Ikke vær så pinlig.»`,
+   a:[{t:'Jeg tar en for å slippe mas.',e:-2,fb:'Masing er et triks. Den som maser, vil at du skal gi etter. Du bestemmer over kroppen din.'},
+      {t:'Jeg ler og bytter tema.',e:1,fb:'Det kan fungere. Du sier nei uten å lage drama.'},
+      {t:'Jeg sier nei igjen og går bort til kompisene mine.',e:2,fb:'Riktig. Nei er et helt svar.'}]},
+  hvem:'en proff',ekte:{tag:'FORSKNING',t:`Hjernen er ikke ferdig før du er rundt 25 år.
+Nikotin kan skade de delene av hjernen som styrer oppmerksomhet, læring og selvkontroll.
+Det er akkurat de delene en midtstopper trenger for å lese spillet.`},
+  plan:{hvis:'Hvis noen tilbyr meg snus,',sa:['sier jeg: «Nei takk, jeg skal bli proff.»','sier jeg nei og går.']}},
+ {k:'rodtvet-09',type:'valg',id:'d5',bilde:'tbane',tittel:'5. Lette penger',
+  scene:`Det er kveld. Du venter på linje 5 på Stovner stasjon.
+To eldre gutter kommer bort. De er hyggelige.
+«Vil du tjene 500 kroner? Du må bare levere en pose til en kar. Ingen fare.»`,
+  a:[{t:'Jeg tar jobben. Det er jo bare en pose.',e:-3,fb:'Dette er en felle. Kriminelle bruker ofte unge til sånne oppdrag. Etterpå er det vanskelig å komme seg ut. Du kan miste mye. Også fotballen.'},
+     {t:'Jeg sier nei og går.',e:2,fb:'Riktig. Du trenger ikke forklare deg. Bare gå.'},
+     {t:'Jeg sier nei, går, og forteller det til en voksen jeg stoler på.',e:3,fb:'Det beste valget. En voksen kan passe på deg hvis noen fortsetter å spørre.'}],
+  twist:{scene:`Dagen etter står de der igjen.
+«Hvorfor sa du nei? Er du feig? Alle andre gjør det.»`,
+   a:[{t:'Jeg vil ikke virke feig. Jeg sier ja.',e:-3,fb:'Det er ikke feigt å si nei. Det er det tøffeste du kan gjøre.'},
+      {t:'Jeg sier: «Jeg har trening,» og går.',e:2,fb:'Bra. Du trenger ingen lang forklaring.'},
+      {t:'Jeg går rett til en voksen: læreren, treneren eller noen hjemme.',e:3,fb:'Smart og modig. Du skal ikke stå alene med dette.'}]},
+  hvem:'Willian',ekte:{tag:'EKTE HISTORIE',t:`Der Willian vokste opp, var det mye fattigdom. I dag er byen hans rammet av kriminelle gjenger.
+Læreren hans sier at Willian holdt seg unna trøbbel. Han var høflig og snill. Han brukte tiden på fotball.`},
+  hjelp:true,
+  plan:{hvis:'Hvis noen tilbyr meg lette penger,',sa:['sier jeg nei og går.','forteller jeg det til en voksen.']}},
+ {k:'rodtvet-10',type:'valg',id:'d6',bilde:'benk',tittel:'6. Benken',
+  scene:`Det er kamp på lørdag.
+Treneren leser opp laget.
+Navnet ditt blir ikke lest opp.
+Du skal sitte på benken.`,
+  a:[{t:'Jeg slutter på laget.',e:-3,fb:'Da er drømmen over. Alle proffer har sittet på benken.'},
+     {t:'Jeg sitter sur og sier at treneren er dum.',e:-1,fb:'Treneren ser det. Og laget merker det.'},
+     {t:'Jeg heier på laget og spør treneren etterpå hva jeg skal bli bedre på.',e:3,fb:'Proffens valg! Nå vet du hva du skal øve på.'}],
+  twist:{scene:`Treneren svarer: «Du må bli bedre i duellene.»`,
+   a:[{t:'Jeg gjør ingenting. Jeg er god nok.',e:-1,fb:'Da står du på samme sted neste lørdag.'},
+      {t:'Jeg øver på dueller på hver trening.',e:2,fb:'Bra! Målrettet trening.'},
+      {t:'Jeg ber en kompis øve dueller med meg i ballbingen.',e:2,fb:'Sterkt! Ekstra trening, og gøy med en venn.'}]},
+  hvem:'Willian',ekte:{tag:'EKTE HISTORIE',t:`Willian fikk nei av Liga de Quito da han var 15 år.
+Joshua King spilte bare to kamper for A-laget i Manchester United.
+Nuno var nær ved å bli sendt hjem fra Sporting.
+Alle tre fortsatte. Alle tre ble proffer.`},
+  plan:{hvis:'Hvis jeg havner på benken,',sa:['heier jeg på laget og spør treneren hva jeg skal øve på.','trener jeg ekstra på det treneren sier.']}},
+ {k:'rodtvet-11',type:'meter'},
+ {k:'rodtvet-12',type:'planvalg'},
+ {k:'rodtvet-13',type:'skriv',id:'vanskelig',q:'Hvilket valg er vanskeligst for deg på Stovner? Hvorfor?',start:'Det vanskeligste valget for meg er ',chips:['å gå på trening','å legge meg tidlig','å lese vanskelige tekster','å si nei'],min:6}
+ ]},
+/* ---------- 8 PARIS ---------- */
+{id:'paris',navn:'Paris',tittel:'Endestasjon',dag:'Torsdag',min:45,slutt:true,
+ plan:['Les hvordan Willian kom til toppen','Plan B','Lag planen din','Skriv under kontrakten','Avslutning med hymne'],
+ steg:[
+ {k:'paris-01',type:'ord',ord:[['Champions League','Turneringen for de beste klubbene i Europa.'],['Ballon d’Or','Prisen til verdens beste fotballspiller.'],['ydmyk','At du ikke skryter, selv om du er god.'],['kontrakt','En avtale du skriver under på.']]},
+ {k:'paris-02',type:'les',tittel:'Ikke det største talentet',t:`Lærerne til Willian sier at han ikke var den med de flotteste triksene. Andre gutter var mer spektakulære.
+Forskjellen var disiplin, en sterk kropp og stille innsats.
+Talent er fint. Men det er innsatsen som tar deg langt.`},
+ {k:'paris-03',type:'gjett',q:'Hvor gammel tror du Willian var da han spilte sin første kamp for A-laget?',a:['15 år','18 år','25 år']},
+ {k:'paris-04',type:'les',tittel:'Den første kampen',t:`Han var 18 år. Det var i november 2019.
+I 2021 vant laget hans ligaen i Ecuador for første gang i klubbens historie.`},
+ {k:'paris-05',type:'les',tittel:'Til Europa',t:`Etter Ecuador flyttet Willian til Belgia. Den første sesongen skadet han skulderen.
+Sesongen etter ble han seriemester og vant cupen.
+Så spilte han i Tyskland. I 2024 kom han til PSG. Han var den første spilleren fra Ecuador i PSG.`},
+ {k:'paris-06',type:'les',bilde:'paris',tittel:'På toppen',t:`Med PSG har Willian vunnet Champions League to ganger, i 2025 og 2026.
+Kapteinen Marquinhos har sagt at Willian er den beste forsvareren i verden.
+Willian ble også nominert til Ballon d’Or.
+Og han har ikke glemt hjemstedet sitt. Han sender gaver og leker til barna i nabolaget der han vokste opp.`},
+ {k:'paris-07',type:'les',tag:'FORSKNING',tittel:'Plan A og plan B',t:`Husk: Bare 4 av 100 talenter når helt til topps.
+Derfor trenger alle en plan B. Skolen er plan B.
+Men plan A trenger også skolen. En proff må lese kontrakter, lære nye språk og forstå taktikk.
+Forskere i Sverige fant at de beste spillerne også var best på tester av hjernen: å konsentrere seg, huske og planlegge. Det trener du på skolen.`},
+ {k:'paris-08',type:'mc',q:'Hvor mange ganger har Willian vunnet Champions League?',a:['Én gang','To ganger','Ti ganger'],r:1,forkl:'To ganger, i 2025 og 2026.'},
+ {k:'paris-09',type:'mc',q:'Hva sa lærerne var forskjellen på Willian og de andre?',a:['Triksene','Disiplin og stille innsats','Flaks'],r:1,forkl:'Disiplin og stille innsats.'},
+ {k:'paris-10',type:'skriv',id:'planb',q:'Hva er din plan B hvis du ikke blir proff?',start:'Min plan B er ',chips:['å bli trener','å jobbe med idrett','å bli frisør','å bli elektriker','vet ikke ennå'],min:4},
+ {k:'paris-11',type:'skriv',id:'fag',q:'Hvilket skolefag vil du bli bedre i? Hva skal du gjøre?',start:'Jeg vil bli bedre i ',chips:['norsk','matte','engelsk','lesing'],min:6},
+ {k:'paris-12',type:'minplan'},
+ {k:'paris-13',type:'kontrakt'}
+ ]}
+];
+
+const KILDER=[
+ 'Willian Pacho: Expreso.ec (læreren Tony Ramírez, oppvekst i El Blanquito), Extra.ec (skolen 3 de Julio, permisjonen), Primicias.ec, Teleamazonas, France 24 (Marquinhos), PSG-dokumentaren «Tras los pasos de Willian Pacho».',
+ 'Joshua King: Store norske leksikon, Wikipedia, Dagbladet (fotballskolen på Stovner 2021), FourFourTwo.',
+ 'Nuno Mendes: PSG, Sporting, A Bola, Record (kilder sjekket tidligere).',
+ '4 av 100: Moran mfl. (2024), International Journal of Sports Science & Coaching. Pressemelding fra University of Essex.',
+ 'Løkkefotball: Ford mfl. (2009), Hornig mfl. (2016). Målrettet trening: Ward mfl. (2007). Trenbarhet og psykologi: MacNamara mfl. (2010).',
+ 'Søvn: Milewski mfl. (2014), J Pediatr Orthop. American Academy of Sleep Medicine (8–10 timer for 13–18 år).',
+ '11+: Sadigursky mfl. (2017), BMC Sports Science, Medicine and Rehabilitation.',
+ 'Hjernen og fotball: Vestberg mfl. (2012), PLoS ONE.',
+ 'Hvis–så-planer: Gollwitzer & Sheeran (2006), Advances in Experimental Social Psychology. Duckworth mfl. (2011), Educational Psychology.',
+ 'Fremtids-jeget («Når jeg er 20 år»): Oyserman, Bybee & Terry (2006), Journal of Personality and Social Psychology.',
+ 'Snus og nikotin: ung.no (Helsedirektoratet), Helsenorge.',
+ 'Talentmiljø: Henriksen & Stambulova (2023).',
+ 'Stovner, linje 5 og Stovner senter: lokalhistoriewiki.no, Ruter, Oslo kommune.'
+];
+
+/* ================= ILLUSTRASJONER ================= */
+function sky(top,bot,id){return '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+top+'"/><stop offset="1" stop-color="'+bot+'"/></linearGradient></defs><rect width="800" height="300" fill="url(#'+id+')"/>'}
+function blokker(col,win,lit){const B=[[10,70,70,170],[90,40,60,200],[160,90,80,150],[560,60,70,180],[640,30,60,210],[710,80,80,160]];
+ return '<g fill="'+col+'">'+B.map(b=>'<rect x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+b[3]+'"/>').join('')+'</g><g fill="'+win+'">'+B.map(([x,y,w,h])=>{let s='';for(let r=0;r*24+14<h-30;r++)for(let c=0;c*22+10<w-10;c++){if(((x+r*7+c*13)%5)<lit)s+='<rect x="'+(x+8+c*22)+'" y="'+(y+12+r*24)+'" width="11" height="9"/>'}return s}).join('')+'</g>'}
+function tog(x,y){return '<g class="tbane" transform="translate('+x+' '+y+')"><rect width="250" height="34" rx="9" fill="#e9eef6" stroke="#22314f" stroke-width="2.5"/><rect y="24" width="250" height="5" fill="#f39200"/>'+[14,66,118,170].map(v=>'<rect x="'+v+'" y="7" width="40" height="13" rx="2" fill="#22314f"/>').join('')+'<circle cx="230" cy="15" r="11" fill="#f39200"/><text x="230" y="20" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="14" fill="#fff">5</text></g>'}
+function gubbe(x,y,hud,drakt,s){s=s||1;return '<g transform="translate('+x+' '+y+') scale('+s+')"><circle cx="0" cy="-58" r="11" fill="'+hud+'"/><path d="M-12 -46 h24 l3 34 h-30z" fill="'+drakt+'"/><path d="M-9 -12 l-3 30 M9 -12 l3 30" stroke="#1c2433" stroke-width="7" stroke-linecap="round"/></g>'}
+const SCENER={
+ stovner:()=>sky('#f6a85f','#fde3c2','g1')+'<circle cx="660" cy="70" r="34" fill="#fff3c4"/>'+blokker('#867a83','#ffe7a3',3)+'<rect x="270" y="120" width="260" height="110" rx="6" fill="#3f5a8a"/><rect x="270" y="120" width="260" height="28" fill="#e94e3c"/><text x="400" y="141" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="21" fill="#fff">STOVNER SENTER</text><rect x="300" y="162" width="40" height="68" fill="#9cc3e6"/><rect x="460" y="162" width="40" height="68" fill="#9cc3e6"/><rect x="0" y="230" width="800" height="70" fill="#1c7a45"/><g stroke="#fff" stroke-width="2" opacity=".7" fill="none"><rect x="560" y="242" width="220" height="48"/><line x1="670" y1="242" x2="670" y2="290"/></g><rect x="0" y="224" width="800" height="8" fill="#555"/>'+tog(-260,192),
+ tbane:()=>sky('#20264a','#58467a','g2')+'<g fill="#fff" opacity=".8"><circle cx="90" cy="40" r="1.6"/><circle cx="300" cy="25" r="1.4"/><circle cx="520" cy="50" r="1.8"/><circle cx="720" cy="30" r="1.3"/></g>'+blokker('#3a3550','#ffd76a',2)+'<rect x="0" y="230" width="800" height="70" fill="#4a4a55"/><rect x="0" y="226" width="800" height="6" fill="#ffd400"/><rect x="0" y="190" width="800" height="36" fill="#2a2a33"/>'+tog(-260,192)+'<g><rect x="610" y="150" width="120" height="30" rx="4" fill="#22314f"/><text x="670" y="171" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="20" fill="#fff">STOVNER</text></g>'+gubbe(120,286,'#6a3f22','#2b6cb0',1)+gubbe(170,286,'#8d5a3b','#444',1.05)+gubbe(470,286,'#c58c62','#d7261e',.9),
+ jord:()=>sky('#ffcf7a','#fff1d0','g3')+'<circle cx="120" cy="80" r="40" fill="#fff6c9"/><g fill="#3d7a3a"><path d="M690 230 q10-90 0-120"/><ellipse cx="690" cy="110" rx="46" ry="12"/><ellipse cx="690" cy="110" rx="12" ry="40" transform="rotate(50 690 110)"/></g><rect x="686" y="110" width="8" height="120" fill="#7a5530"/>'+[[40,150],[170,160],[300,150],[430,165]].map(([x,y])=>'<rect x="'+x+'" y="'+y+'" width="100" height="'+(230-y)+'" fill="#e8d3b0"/><path d="M'+(x-8)+' '+y+' l58 -26 l58 26z" fill="#9aa3ad"/><rect x="'+(x+38)+'" y="'+(y+30)+'" width="24" height="'+(200-y)+'" fill="#7a5530"/>').join('')+'<rect x="0" y="230" width="800" height="70" fill="#c98f55"/><g stroke="#fff" stroke-width="5"><line x1="560" y1="240" x2="560" y2="200"/><line x1="620" y1="240" x2="620" y2="200"/><line x1="560" y1="200" x2="620" y2="200"/></g><circle cx="470" cy="270" r="9" fill="#fff" stroke="#333" stroke-width="2"/>'+gubbe(420,290,'#5a3519','#f4d77a',1),
+ klasse:()=>'<rect width="800" height="300" fill="#f3ead8"/><rect x="190" y="30" width="420" height="160" rx="6" fill="#244b3b" stroke="#8a6a3e" stroke-width="10"/><g stroke="#e9f1ea" stroke-width="5" stroke-linecap="round" opacity=".8"><line x1="230" y1="75" x2="520" y2="75"/><line x1="230" y1="110" x2="560" y2="110"/><line x1="230" y1="145" x2="450" y2="145"/></g><rect x="0" y="240" width="800" height="60" fill="#c9b28a"/>'+[90,330,570].map(x=>'<rect x="'+x+'" y="215" width="140" height="14" fill="#8a6a3e"/><rect x="'+(x+10)+'" y="229" width="8" height="50" fill="#6b5130"/><rect x="'+(x+122)+'" y="229" width="8" height="50" fill="#6b5130"/><rect x="'+(x+30)+'" y="200" width="70" height="15" fill="#fff" stroke="#999"/>').join(''),
+ natt:()=>'<rect width="800" height="300" fill="#141a33"/><rect x="560" y="40" width="170" height="120" fill="#22305e" stroke="#5a6699" stroke-width="6"/><circle cx="650" cy="90" r="22" fill="#f2efd0"/><circle cx="640" cy="84" r="22" fill="#22305e"/><rect x="80" y="170" width="380" height="70" rx="10" fill="#3d4f8a"/><rect x="70" y="140" width="40" height="100" rx="8" fill="#2e3d6e"/><rect x="110" y="160" width="120" height="30" rx="14" fill="#e7e9f3"/><circle cx="300" cy="150" r="60" fill="#7fb3ff" opacity=".25"/><rect x="285" y="120" width="30" height="52" rx="5" fill="#0d0f1a" stroke="#9cc3ff" stroke-width="3"/><rect x="289" y="126" width="22" height="38" fill="#9cc3ff"/><text x="520" y="250" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="46" fill="#ff5a5a">23:30</text>',
+ bane:()=>sky('#0b1230','#23305e','g4')+'<g fill="#fff8d0">'+[80,720].map(x=>'<rect x="'+(x-3)+'" y="40" width="6" height="190" fill="#666"/><rect x="'+(x-30)+'" y="30" width="60" height="18" rx="3"/>').join('')+'</g><path d="M80 48 L0 230 L300 230z M720 48 L800 230 L500 230z" fill="#fff8d0" opacity=".12"/>'+blokker('#2c3150','#ffd76a',1)+'<rect x="0" y="230" width="800" height="70" fill="#1f8a4c"/><g stroke="#fff" stroke-width="2.5" opacity=".75" fill="none"><line x1="400" y1="232" x2="400" y2="300"/><circle cx="400" cy="270" r="26"/></g>'+gubbe(300,290,'#6a3f22','#f4d77a',1)+gubbe(360,290,'#c58c62','#f4d77a',1.05),
+ benk:()=>sky('#8fc9f2','#dff1ff','g5')+'<rect x="0" y="200" width="800" height="100" fill="#1f8a4c"/><g stroke="#fff" stroke-width="3" opacity=".7" fill="none"><line x1="0" y1="215" x2="800" y2="215"/></g><rect x="200" y="150" width="400" height="70" rx="8" fill="#2b3a55" opacity=".9"/><rect x="210" y="200" width="380" height="12" fill="#6b7a99"/>'+[260,340,420,500].map((x,i)=>gubbe(x,262,['#6a3f22','#c58c62','#8d5a3b','#f0c7a0'][i],'#5a6b8a',.9)).join('')+gubbe(680,290,'#6a3f22','#1c2433',1.1),
+ senter:()=>sky('#f6a85f','#fde3c2','g6')+'<rect x="80" y="70" width="640" height="200" rx="8" fill="#3f5a8a"/><rect x="80" y="70" width="640" height="40" fill="#e94e3c"/><text x="400" y="99" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="28" fill="#fff">STOVNER SENTER</text><rect x="120" y="130" width="160" height="140" fill="#9cc3e6"/><rect x="520" y="130" width="160" height="140" fill="#9cc3e6"/><rect x="330" y="140" width="140" height="130" fill="#cfe3f3"/><text x="200" y="190" text-anchor="middle" font-size="40">🍌</text><text x="600" y="190" text-anchor="middle" font-size="40">🥤</text>'+gubbe(400,290,'#6a3f22','#f4d77a',1),
+ stadion:()=>sky('#070b1f','#1d2a5c','g7')+'<g fill="#fff">'+Array.from({length:40},(_,i)=>'<circle cx="'+((i*97)%800)+'" cy="'+(20+(i*53)%90)+'" r="'+(1+(i%3)*.6)+'" opacity=".8"/>').join('')+'</g><path d="M0 150 Q400 90 800 150 L800 230 L0 230z" fill="#2b3767"/><g fill="#ffe38a" opacity=".7">'+Array.from({length:70},(_,i)=>'<circle cx="'+(10+i*11.3)+'" cy="'+(150+((i*37)%60)+Math.abs(400-(10+i*11.3))/12*-1+20)+'" r="2.2"/>').join('')+'</g><rect x="0" y="228" width="800" height="72" fill="#1f8a4c"/><g stroke="#fff" stroke-width="3" opacity=".75" fill="none"><line x1="400" y1="228" x2="400" y2="300"/><ellipse cx="400" cy="268" rx="60" ry="22"/></g>',
+ paris:()=>sky('#070b1f','#3a2b6e','g8')+'<g fill="#fff">'+Array.from({length:50},(_,i)=>'<circle cx="'+((i*131)%800)+'" cy="'+(15+(i*41)%120)+'" r="'+(1+(i%3)*.5)+'" opacity=".85"/>').join('')+'</g><g fill="#c9a227"><path d="M600 230 L640 40 L680 230 L665 230 L640 120 L615 230z"/><rect x="618" y="150" width="44" height="6"/><rect x="628" y="100" width="24" height="5"/></g><path d="M0 170 Q300 110 560 170 L560 230 L0 230z" fill="#22305e"/><g fill="#ffe38a">'+Array.from({length:44},(_,i)=>'<circle cx="'+(15+i*12.3)+'" cy="'+(178+(i*29)%40)+'" r="2.2"/>').join('')+'</g><rect x="0" y="228" width="800" height="72" fill="#1f8a4c"/><text x="40" y="280" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="34" fill="#f4d77a">PARIS</text>',
+ linje:()=>{const S=['Stovner','Rommen','Romsås','Grorud','Ammerud','Kalbakken','Rødtvet','Paris'];return '<rect width="800" height="300" fill="#0f1733"/><line x1="60" y1="160" x2="740" y2="160" stroke="#f39200" stroke-width="12" stroke-linecap="round"/><line x1="660" y1="160" x2="740" y2="160" stroke="#0f1733" stroke-width="6" stroke-dasharray="8 8"/>'+S.map((n,i)=>{const x=60+i*97;return '<circle cx="'+x+'" cy="160" r="'+(i==7?16:12)+'" fill="'+(i==7?'#f4d77a':'#fff')+'" stroke="#f39200" stroke-width="5"/><text x="'+x+'" y="'+(i%2?205:128)+'" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="21" fill="#fff">'+n.toUpperCase()+'</text>'}).join('')+'<g class="tbane2">'+tog(-300,60).replace('class="tbane"','')+'</g>'}
+};
+function scene(k,slice){const f=SCENER[k];return f?'<svg class="scene" viewBox="0 0 800 300"'+(slice?' preserveAspectRatio="xMidYMid slice"':'')+' role="img" aria-hidden="true">'+f()+'</svg>':''}
+
+/* ================= MOTOR ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wc=s=>(s||'').trim().split(/\s+/).filter(Boolean).length;
+const anim=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let S={},BRUKER=null;
+function def(){S.st=S.st||{};S.svar=S.svar||{};S.kort=S.kort||null;S.samling=S.samling||[];S.meter=S.meter||{};S.plans=S.plans||{};S.uke=S.uke||{};}
+def();
+/* ---------- lagring på server ---------- */
+const cacheKey=()=>'fotballskolen:v2:'+(BRUKER?BRUKER.brukernavn:'');
+let saveTimer=null,saving=false,dirty=false,retry=0,saveState='ok';
+function setSaveState(st){saveState=st;document.querySelectorAll('.lagret').forEach(el=>{el.dataset.s=st;el.textContent=st==='ok'?'✓ Lagret':st==='lagrer'?'Lagrer …':'⚠ Ikke lagret ennå – prøver igjen'})}
+function save(){S._t=Date.now();try{localStorage.setItem(cacheKey(),JSON.stringify(S))}catch(e){}dirty=true;clearTimeout(saveTimer);saveTimer=setTimeout(push,700)}
+async function push(keep){if(!BRUKER||!dirty)return;if(saving&&!keep)return;saving=true;dirty=false;setSaveState('lagrer');
+ try{const r=await fetch('/api/lagre',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',keepalive:!!keep,body:JSON.stringify({data:S})});
+  if(r.status===401){saving=false;dirty=true;setSaveState('feil');visLogin('Du er logget ut. Logg inn igjen, så lagres arbeidet ditt.');return}
+  if(!r.ok)throw new Error('lagring '+r.status);retry=0;saving=false;if(dirty)push();else setSaveState('ok')}
+ catch(e){saving=false;dirty=true;setSaveState('feil');retry=Math.min(retry+1,6);clearTimeout(saveTimer);saveTimer=setTimeout(push,[2,4,8,15,30,30][retry-1]*1000)}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&dirty){clearTimeout(saveTimer);push(true)}});
+window.addEventListener('beforeunload',e=>{if(dirty||saving){push(true);e.preventDefault();e.returnValue=''}});
+window.addEventListener('online',()=>{if(dirty)push()});
+
+let muted=!!S.muted,auto=!!S.auto;
+
+/* ---------- lyd ---------- */
+let AC=null,MASTER=null,REV=null;
+function ac(){if(muted)return null;try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();MASTER=AC.createGain();MASTER.gain.value=.55;MASTER.connect(AC.destination);
+ const len=AC.sampleRate*2.4,b=AC.createBuffer(2,len,AC.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}REV=AC.createConvolver();REV.buffer=b;const rg=AC.createGain();rg.gain.value=.35;REV.connect(rg).connect(MASTER)}
+ if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function out(node,wet){node.connect(MASTER);if(wet&&REV){const g=AC.createGain();g.gain.value=wet;node.connect(g).connect(REV)}}
+function tone(f,t,d,type,g,wet){const a=AC,o=a.createOscillator(),e=a.createGain();o.type=type||'sine';o.frequency.value=f;e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(g,t+.02);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e);out(e,wet);o.start(t);o.stop(t+d+.05)}
+function noise(t,d,lo,hi,g,wet){const a=AC,n=a.createBufferSource(),len=Math.max(1,Math.floor(a.sampleRate*d)),b=a.createBuffer(1,len,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<len;i++)x[i]=Math.random()*2-1;n.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=(lo+hi)/2;f.Q.value=(lo+hi)/2/(hi-lo);const e=a.createGain();e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(g,t+Math.min(.4,d/3));e.gain.linearRampToValueAtTime(.0001,t+d);n.connect(f).connect(e);out(e,wet);n.start(t);n.stop(t+d)}
+function sKlikk(){const a=ac();if(!a)return;tone(880,a.currentTime,.08,'triangle',.08)}
+function sRiktig(){const a=ac();if(!a)return;const t=a.currentTime;[659.25,880,1318.5].forEach((f,i)=>tone(f,t+i*.08,.35,'triangle',.12,.2))}
+function sFeil(){const a=ac();if(!a)return;const t=a.currentTime;tone(220,t,.18,'square',.05);tone(196,t+.12,.22,'square',.05)}
+function sJubel(d){const a=ac();if(!a)return;const t=a.currentTime;noise(t,d||1.8,500,3200,.22,.3);for(let i=0;i<5;i++)noise(t+.1+i*.25,.25,1500,4000,.06)}
+function sTog(){const a=ac();if(!a)return;const t=a.currentTime;noise(t,1.4,150,700,.12);tone(659.25,t+.1,.5,'sine',.08,.2);tone(523.25,t+.55,.7,'sine',.08,.2)}
+function sRiser(){const a=ac();if(!a)return;const t=a.currentTime;noise(t,.8,1200,5000,.25)}
+function sBoom(big){const a=ac();if(!a)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(big?150:120,t);o.frequency.exponentialRampToValueAtTime(40,t+(big?.6:.35));g.gain.setValueAtTime(big?.9:.6,t);g.gain.exponentialRampToValueAtTime(.001,t+(big?.9:.45));o.connect(g);out(g,.2);o.start(t);o.stop(t+1)}
+function sShine(){const a=ac();if(!a)return;const t=a.currentTime;[523.25,659.25,783.99,1046.5,1318.5,1568].forEach((f,i)=>tone(f,t+.15+i*.09,1.2,'sine',.14,.4))}
+/* Fotballskolens hymne – egen komposisjon */
+const NOTE=n=>440*Math.pow(2,(n-69)/12);
+function kor(m,t,d,g){const a=AC;[-7,0,7].forEach(dt=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.value=NOTE(m);o.detune.value=dt;const f1=a.createBiquadFilter();f1.type='bandpass';f1.frequency.value=750;f1.Q.value=4;const f2=a.createBiquadFilter();f2.type='bandpass';f2.frequency.value=1150;f2.Q.value=5;const e=a.createGain();e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(g,t+.18);e.gain.setValueAtTime(g,t+d-.15);e.gain.linearRampToValueAtTime(.0001,t+d+.35);o.connect(f1).connect(e);o.connect(f2).connect(e);out(e,.6);o.start(t);o.stop(t+d+.4)})}
+function messing(m,t,d,g){const a=AC,o=a.createOscillator(),f=a.createBiquadFilter(),e=a.createGain();o.type='sawtooth';o.frequency.value=NOTE(m);f.type='lowpass';f.frequency.setValueAtTime(600,t);f.frequency.linearRampToValueAtTime(2600,t+.08);f.frequency.linearRampToValueAtTime(1400,t+d);e.gain.setValueAtTime(.0001,t);e.gain.linearRampToValueAtTime(g,t+.04);e.gain.setValueAtTime(g*.8,t+d-.05);e.gain.linearRampToValueAtTime(.0001,t+d+.2);o.connect(f).connect(e);out(e,.35);o.start(t);o.stop(t+d+.25)}
+function pauke(m,t,g){const a=AC,o=a.createOscillator(),e=a.createGain();o.frequency.setValueAtTime(NOTE(m)*1.5,t);o.frequency.exponentialRampToValueAtTime(NOTE(m),t+.08);e.gain.setValueAtTime(g,t);e.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(e);out(e,.3);o.start(t);o.stop(t+1.2);noise(t,.12,80,500,g*.6)}
+function hymne(kort){const a=ac();if(!a)return 0;const b=60/72,t0=a.currentTime+.1;
+ const CH={D:[50,57,62,66],G:[43,55,59,62],Df:[42,57,62,66],A:[45,57,61,64],Bm:[47,54,59,62]};
+ const bars=[['D',[[66,2],[69,2]]],['G',[[71,2],[74,1],[71,1]]],['Df',[[69,3],[66,1]]],['A',[[64,4]]],['Bm',[[66,2],[71,1],[73,1]]],['G',[[74,2],[71,2]]],['A',[[73,2],[76,2]]],['D',[[74,4]]]];
+ const use=kort?bars.slice(6):bars;let t=t0;
+ if(!kort){for(let i=0;i<16;i++){const n=[62,66,69,74][i%4]+(i>=8?12:0);tone(NOTE(n),t+i*b/2,b*.9,'triangle',.05,.5)}for(let i=0;i<16;i++)pauke(38,t+i*b/4+b*4,.04+i*.012);t+=b*8}
+ use.forEach(([c,mel],bi)=>{CH[c].forEach(m=>kor(m,t,b*4,.016));let tt=t;mel.forEach(([m,l])=>{messing(m,tt,b*l*.95,.05);kor(m+12,tt,b*l,.012);tt+=b*l});pauke(c==='A'?45:38,t,.35);if(bi%2)pauke(c==='A'?45:38,t+b*2,.25);t+=b*4});
+ pauke(38,t,.5);CH.D.forEach(m=>kor(m,t,b*3,.02));messing(74,t,b*3,.06);messing(78,t,b*3,.04);noise(t,b*3.5,400,3000,.18,.5);
+ return (t-t0)+b*3+1}
+
+/* ---------- opplesning ---------- */
+let voice=null,canSpeak=false;
+function findVoice(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^nb|^no/i.test(x.lang))||v.find(x=>/norw|norsk/i.test(x.name))||null}catch(e){voice=null}canSpeak=!!voice;document.querySelectorAll('.spk').forEach(b=>b.hidden=!canSpeak)}
+if('speechSynthesis' in window){findVoice();try{speechSynthesis.onvoiceschanged=findVoice}catch(e){}}
+function uttal(t){return t.replace(/\bback(en)?\b/gi,(m,e)=>'bekk'+(e||'')).replace(/venstreback/gi,'venstrebekk').replace(/PSG/g,'pe ess ge').replace(/Sporting/g,'Spårting').replace(/Ballon d.Or/g,'Ballong dor').replace(/–/g,' til ').replace(/«|»/g,'')}
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.w.on').forEach(w=>w.classList.remove('on'));document.querySelectorAll('.spk.going').forEach(b=>{b.classList.remove('going');b.textContent='🔊 Les høyt'})}
+function speak(root,btn){if(!canSpeak)return;const going=btn&&btn.classList.contains('going');stopSpeak();if(going)return;
+ const words=[...root.querySelectorAll('.w')];if(!words.length)return;let text='',map=[];words.forEach((w,i)=>{map.push(text.length);text+=w.textContent+' '});
+ const u=new SpeechSynthesisUtterance(uttal(text));u.voice=voice;u.lang=voice.lang;u.rate=.85;
+ const scale=uttal(text).length/text.length;
+ u.onboundary=e=>{if(e.name&&e.name!=='word')return;const ci=e.charIndex/scale;let k=0;for(let i=0;i<map.length;i++){if(map[i]<=ci+1)k=i}words.forEach(w=>w.classList.remove('on'));words[k]&&words[k].classList.add('on')};
+ u.onend=u.onerror=()=>{words.forEach(w=>w.classList.remove('on'));if(btn){btn.classList.remove('going');btn.textContent='🔊 Les høyt'}};
+ if(btn){btn.classList.add('going');btn.textContent='⏹ Stopp'}
+ try{speechSynthesis.speak(u)}catch(e){}}
+function sayShort(t){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(uttal(t));u.voice=voice;u.lang=voice.lang;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const wrapW=t=>esc(t).split(/(\s+)/).map(p=>/\s/.test(p)||!p?p:'<span class="w">'+p+'</span>').join('');
+const paras=t=>String(t).split(/\n+/).map(p=>p.trim()).filter(Boolean).map(p=>'<p>'+wrapW(p)+'</p>').join('');
+const spkBtn=()=>'<button class="spk alt" data-a="speak"'+(canSpeak?'':' hidden')+'>🔊 Les høyt</button>';
+
+/* ---------- spillerfigur og kort ---------- */
+const HUD=[['#f0c9a4','#d9ad86'],['#c58c62','#a8714b'],['#6a3f22','#4e2c16'],['#4a2a16','#331c0d']];
+const DRAKTER=[['#d7261e','#ffffff'],['#0b2a5b','#da291c'],['#111111','#f4d77a'],['#1c7a45','#ffffff']];
+function figur(k){const [c1,c2]=k.farger,g='#f4d77a',L=(k.fot||'Venstre').toLowerCase().startsWith('v'),[sk,sk2]=HUD[k.hud??2],hair='#141010',sock='#0a1636',boot='#f4f4f4',s=L?1:-1;
+ const H=[ 'M93 28 Q92 11 110 10 Q128 11 127 28 Q124 20 110 19 Q96 20 93 28 Z',
+  'M92 30 Q90 6 110 6 Q130 6 128 30 Q126 16 110 15 Q94 16 92 30 Z',
+  'M90 32 Q84 2 110 2 Q136 2 130 32 Q128 12 110 12 Q92 12 90 32 Z'][k.har||0];
+ return '<svg viewBox="0 0 220 245" aria-hidden="true"><g class="speed" stroke="'+g+'" stroke-width="5" stroke-linecap="round" opacity=".8"><line x1="8" y1="92" x2="48" y2="92"/><line x1="0" y1="118" x2="44" y2="118"/><line x1="12" y1="144" x2="50" y2="144"/></g>'
+ +'<g transform="translate(110 0) scale('+s+' 1) translate(-110 0)"><g class="body">'
+ +'<path d="M118 150 L98 186" stroke="'+sk2+'" stroke-width="15" stroke-linecap="round"/><path d="M98 186 L78 202" stroke="'+sock+'" stroke-width="14" stroke-linecap="round"/><path d="M70 200 l-12 6 l4 6 l16 -4 z" fill="'+boot+'" stroke="#10231a" stroke-width="1.5"/>'
+ +'<path d="M100 150 L124 182" stroke="'+sk+'" stroke-width="15" stroke-linecap="round"/><path d="M124 182 L146 198" stroke="'+sock+'" stroke-width="14" stroke-linecap="round"/><path d="M146 192 l14 4 l-2 9 l-16 -3 z" fill="'+boot+'" stroke="#10231a" stroke-width="1.5"/>'
+ +'<path d="M86 70 L68 98" stroke="'+c1+'" stroke-width="17" stroke-linecap="round"/><path d="M68 98 L76 124" stroke="'+sk2+'" stroke-width="11" stroke-linecap="round"/>'
+ +'<path d="M84 60 Q110 52 136 60 L134 128 L86 128 Z" fill="'+c1+'" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-linejoin="round"/><path d="M98 58 Q110 70 122 58" fill="none" stroke="'+c2+'" stroke-width="6"/><rect x="86" y="126" width="48" height="26" rx="6" fill="#0a1636"/>'
+ +'<path d="M134 70 L150 88" stroke="'+c1+'" stroke-width="17" stroke-linecap="round"/><path d="M150 88 L166 66" stroke="'+sk+'" stroke-width="11" stroke-linecap="round"/>'
+ +'<rect x="104" y="44" width="12" height="14" rx="4" fill="'+sk2+'"/><ellipse cx="110" cy="32" rx="17" ry="20" fill="'+sk+'"/><ellipse cx="93.5" cy="34" rx="3.2" ry="5" fill="'+sk2+'"/><ellipse cx="126.5" cy="34" rx="3.2" ry="5" fill="'+sk2+'"/>'
+ +'<path d="'+H+'" fill="'+hair+'"/>'
+ +'<g class="face"><ellipse cx="104" cy="32" rx="2.4" ry="2.1" fill="#fff"/><ellipse cx="116" cy="32" rx="2.4" ry="2.1" fill="#fff"/><circle cx="104.8" cy="32" r="1.4" fill="#120a06"/><circle cx="116.8" cy="32" r="1.4" fill="#120a06"/><path d="M100 27.5 L107 28.5 M113 28.5 L120 27.5" stroke="'+hair+'" stroke-width="2" stroke-linecap="round"/><path d="M104 43 Q110 47 116 43" fill="none" stroke="#2a140a" stroke-width="2" stroke-linecap="round"/></g>'
+ +'</g></g>'+(k.nummer?'<text x="110" y="112" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="38" fill="#fff" class="body">'+esc(k.nummer)+'</text>':'')
+ +'<g transform="translate('+(L?172:48)+' 214)"><g class="ball"><circle r="14" fill="#fff" stroke="#10231a" stroke-width="2"/><path d="M0 -6 L6 -2 L4 5 L-4 5 L-6 -2 Z" fill="#10231a"/><path d="M0 -6 L0 -14 M6 -2 L13 -5 M4 5 L8 11 M-4 5 L-8 11 M-6 -2 L-13 -5" stroke="#10231a" stroke-width="1.6"/></g></g><ellipse cx="110" cy="234" rx="70" ry="6" fill="rgba(0,0,0,.35)"/></svg>'}
+const FLAGG={
+ pt:'<svg viewBox="0 0 60 40" width="54" height="36" aria-label="Portugals flagg"><rect width="24" height="40" fill="#046a38"/><rect x="24" width="36" height="40" fill="#da291c"/><circle cx="24" cy="20" r="9" fill="none" stroke="#ffe900" stroke-width="2.4"/><path d="M19.5 15h9v7a4.5 4.5 0 0 1-9 0z" fill="#fff" stroke="#da291c" stroke-width="1.2"/></svg>',
+ ec:'<svg viewBox="0 0 60 40" width="54" height="36" aria-label="Ecuadors flagg"><rect width="60" height="20" fill="#ffd100"/><rect y="20" width="60" height="10" fill="#0072ce"/><rect y="30" width="60" height="10" fill="#ef3340"/><ellipse cx="30" cy="20" rx="6" ry="7.5" fill="#6cace4" stroke="#8a6d3b" stroke-width="1.4"/></svg>',
+ no:'<svg viewBox="0 0 66 48" width="54" height="39" aria-label="Norges flagg"><rect width="66" height="48" fill="#ba0c2f"/><rect x="18" width="12" height="48" fill="#fff"/><rect y="18" width="66" height="12" fill="#fff"/><rect x="21" width="6" height="48" fill="#00205b"/><rect y="21" width="66" height="6" fill="#00205b"/></svg>',
+ st:'<svg viewBox="0 0 60 40" width="54" height="36" aria-label="Linje 5"><rect width="60" height="40" rx="6" fill="#f39200"/><text x="30" y="30" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="30" fill="#fff">5</text></svg>'};
+function egetKort(){const k=S.kort||{};const n=Math.min(8,STASJONER.filter(s=>S.st[s.id]&&S.st[s.id].done).length+(S.signert&&!(S.st.paris&&S.st.paris.done)?1:0));
+ return {navn:k.navn||'Deg',land:'Stovner',flagg:'st',klubb:'Stovner',posisjon:k.pos||'Midtstopper',kortpos:({Midtstopper:'MS',Back:'B',Midtbane:'MB',Spiss:'SP',Keeper:'K'})[k.pos||'Midtstopper'],nummer:k.nr||'4',fot:k.fot||'Venstre',farger:DRAKTER[k.drakt||0],hud:k.hud??2,har:k.har||0,gull:!!S.signert,
+  celler:[['STOPP',n+'/8','Stasjoner du har klart'],['NR',k.nr||'4','Draktnummer'],['FOT',(k.fot||'V').charAt(0),'Foten din'],['POS',({Midtstopper:'MS',Back:'B',Midtbane:'MB',Spiss:'SP',Keeper:'K'})[k.pos||'Midtstopper'],k.pos||'Midtstopper'],['SENG',S.svar.leggetid||'–','Leggetid'],['PLAN',String(Object.keys(S.plans).length),'Hvis–så-planer']],
+  kraft:k.kraft||'Aldri gi opp',kraftTekst:S.signert?'Proff i trening. Kontrakten er skrevet under.':'Kortet blir bedre for hver stasjon.'}}
+function rareCard(p){return '<div class="rare'+(p.gull?' gull':'')+'"><div class="in"><div class="waves"></div><div class="streak"></div>'
+ +'<div class="rtop"><div class="nr">'+esc(p.nummer||p.kortpos)+'<small>'+(p.nummer?esc(p.kortpos||''):'')+'</small></div><div class="rside">'+(FLAGG[p.flagg]||'')+'</div></div>'
+ +'<div class="fig">'+figur(p)+'</div><div class="nm">'+esc(p.navn)+'</div>'
+ +'<div class="grid">'+p.celler.map(c=>'<div title="'+esc(c[2])+'"><span>'+esc(c[0])+'</span><b'+(String(c[1]).length>2?' class="sm"':'')+'>'+esc(c[1])+'</b></div>').join('')+'</div></div></div>'
+ +'<p class="kraftline"><b>Superkraft: '+esc(p.kraft)+'</b> – '+esc(p.kraftTekst)+'</p>'}
+function tilt(el){if(!anim||!el)return;const r=el.closest('.rare');if(!r)return;r.addEventListener('pointermove',e=>{const b=r.getBoundingClientRect();const x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;r.style.transform='perspective(900px) rotateY('+(x*18)+'deg) rotateX('+(-y*18)+'deg)';r.style.setProperty('--hx',(x+.5)*100+'%');r.style.setProperty('--hy',(y+.5)*100+'%')});r.addEventListener('pointerleave',()=>{r.style.transform=''})}
+let packT=[];function packClear(){packT.forEach(clearTimeout);packT=[]}
+function sparks(){const st=$('#stage');for(let i=0;i<26;i++){const s=document.createElement('i');s.className='spark';const a=Math.random()*Math.PI*2,r=140+Math.random()*180;s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');s.style.left='50%';s.style.top='45%';st.appendChild(s);packT.push(setTimeout(()=>s.remove(),1700))}}
+function packShow(p,done,knapp,medHymne){const pk=$('#pack'),st=$('#stage');packClear();stopSpeak();pk.hidden=false;pk.classList.remove('show');pk.querySelector('.mute').textContent=muted?'🔇 Lyd av':'🔊 Lyd på';
+ const end=()=>{packClear();pk.classList.add('show');st.innerHTML=rareCard(p)+'<div class="ctrl"><button data-p="go">'+esc(knapp||'Videre')+'</button></div>';if(anim)sparks();tilt(st.querySelector('.rare .in'));pk.querySelector('[data-p=go]').focus()};
+ const steps=[()=>'<div class="step">'+(FLAGG[p.flagg]||'').replace(/width="\d+" height="\d+"/,'')+'<h3>'+esc(p.land)+'</h3></div>',()=>'<div class="step"><h3>'+esc(p.posisjon)+'</h3></div>',()=>'<div class="step"><h3 class="klubbh" style="background:'+p.farger[0]+';border-bottom:8px solid '+p.farger[1]+'">'+esc(p.klubb)+'</h3></div>'];
+ st.innerHTML='<div class="pk" data-p="open" tabindex="0" role="button"><div><b>FOTBALL<br>SKOLEN</b><span>Trykk for å åpne</span></div></div>';st.querySelector('.pk').focus();
+ const fin=()=>{packClear();pk.hidden=true;done&&done()};
+ pk.onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const a=b.dataset.p;
+  if(a==='skip'){end();sBoom(true);sShine();return}
+  if(a==='mute'){toggleMute();b.textContent=muted?'🔇 Lyd av':'🔊 Lyd på';return}
+  if(a==='go'){fin();return}
+  if(a==='open'&&!b.classList.contains('shake')){b.classList.add('shake');if(medHymne){ac()&&hymne(false)}else sRiser();
+   const f=()=>{const fl=pk.querySelector('.flash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on')};
+   if(!anim){end();return}
+   packT.push(setTimeout(()=>{f();st.innerHTML=steps[0]();sBoom()},700));
+   packT.push(setTimeout(()=>{st.innerHTML=steps[1]();sBoom()},2200));
+   packT.push(setTimeout(()=>{st.innerHTML=steps[2]();sBoom()},3600));
+   packT.push(setTimeout(()=>{f();end();sBoom(true);sShine();sJubel(2.2)},5000))}};
+ pk.onkeydown=e=>{if(e.key==='Escape'){fin()}if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('pk')){e.preventDefault();e.target.click()}}}
+
+/* ---------- navigasjon ---------- */
+let view={home:true,s:0,i:-1};
+const unlocked=i=>S.alle||i===0||(S.st[STASJONER[i-1].id]&&S.st[STASJONER[i-1].id].done);
+const curStation=()=>{for(let i=0;i<STASJONER.length;i++){if(!(S.st[STASJONER[i].id]&&S.st[STASJONER[i].id].done))return i}return STASJONER.length};
+function toggleMute(){muted=!muted;S.muted=muted;save();if(muted)stopSpeak();document.querySelectorAll('[data-a=mute]').forEach(b=>b.textContent=muted?'🔇':'🔊')}
+
+function home(){stopSpeak();view={home:true};const c=curStation(),done=c>=STASJONER.length;
+ const k=egetKort();
+ let h='<header class="hero">'+scene('stadion',1)+'<div class="hin"><p class="kick">LINJE 5</p><h1>Fotballskolen</h1><p class="sub">Fra Stovner til toppen'+(S.kort&&S.kort.navn?', '+esc(S.kort.navn):'')+'.</p>'
+ +(done?'<button class="go big" data-a="hymne">🎺 Spill hymnen</button>':'<button class="go big" data-a="start" data-s="'+c+'">'+(c===0&&!S.st.stovner?'Start reisen ▶':'Kjør videre: '+esc(STASJONER[c].navn)+' ▶')+'</button>')+'</div></header>';
+ h+='<main class="wrap"><section class="box info"><h2>Slik fungerer det</h2><ol class="how"><li><b>8 stasjoner</b> på linje 5. Fra Stovner til Paris.</li><li>Hver stasjon tar <b>ca. 40 minutter</b>.</li><li>Gjør ferdig én stasjon før du kan reise videre.</li><li>Trykk <b>🔊 Les høyt</b> hvis du vil høre teksten.</li></ol></section>';
+ h+='<section class="box"><h2>Kartet</h2><ol class="kart">'+STASJONER.map((s,i)=>{const ok=S.st[s.id]&&S.st[s.id].done,open=unlocked(i),here=i===c;
+  return '<li class="'+(ok?'ok':'')+(here?' here':'')+(open?'':' lock')+(s.slutt?' end':'')+'"><button data-a="start" data-s="'+i+'"'+(open?'':' disabled')+'><span class="dot">'+(ok?'✓':s.slutt?'★':i+1)+'</span><span class="sn"><b>'+esc(s.navn.toUpperCase())+'</b><small>'+esc(s.tittel)+' · '+esc(s.dag)+'</small></span><span class="st">'+(ok?'Ferdig':here?'<span class="you">🚇 Du er her</span>':open?'Åpen':'🔒')+'</span></button></li>'}).join('')+'</ol></section>';
+ h+='<section class="box"><h2>Plan for uka</h2><div class="dager">'+['Tirsdag','Onsdag','Torsdag'].map(d=>'<div><b>'+d+'</b>'+STASJONER.filter(s=>s.dag===d).map(s=>'<span class="'+(S.st[s.id]&&S.st[s.id].done?'ok':'')+'">'+esc(s.navn)+'</span>').join('')+'</div>').join('')+'</div></section>';
+ const sam=['pacho','king','nuno'].filter(x=>S.samling.includes(x));
+ h+='<section class="box"><h2>Samlekortene dine</h2><div class="samling">'+(S.kort?'<button class="mini" data-a="vis" data-k="deg">'+miniKort(k)+'</button>':'')+sam.map(x=>'<button class="mini" data-a="vis" data-k="'+x+'">'+miniKort(SPILLERE[x])+'</button>').join('')+(['pacho','king','nuno'].length>sam.length?'<div class="mini tom">?</div>'.repeat(3-sam.length):'')+'</div></section>';
+ if(done)h+=ukesjekk();
+ h+='<footer class="foot"><p class="lagret" data-s="'+saveState+'"></p><p>Logget inn som <b>'+esc(BRUKER?BRUKER.brukernavn:'')+'</b></p>'+(BRUKER&&BRUKER.rolle==='laerer'?'<p><a class="go lbtn" href="/laerer">Til lærersiden ▶</a></p>':'')+'<button class="lnk" data-a="loggut">Logg ut</button> <span>·</span> <button class="lnk" data-a="mute">'+(muted?'🔇':'🔊')+'</button></footer></main>';
+ $('#app').innerHTML=h;setSaveState(saveState);window.scrollTo(0,0)}
+function miniKort(p){return '<span class="mk" style="--c1:'+p.farger[0]+';--c2:'+p.farger[1]+'">'+figur(p)+'<b>'+esc(p.navn.split(' ')[0])+'</b></span>'}
+function ukesjekk(){const D=['M','T','O','T','F','L','S'],V=['Trente','La meg i tide','Brukte en hvis–så-plan'];
+ return '<section class="box"><h2>Ukesjekk</h2><p>Kryss av hver dag. Proffer følger med på vanene sine.</p><div class="uke"><div></div>'+D.map(d=>'<b>'+d+'</b>').join('')+V.map((v,vi)=>'<span>'+v+'</span>'+D.map((d,di)=>{const k=vi+'-'+di;return '<button class="ck'+(S.uke[k]?' on':'')+'" data-a="uke" data-k="'+k+'" aria-label="'+v+' '+d+'">'+(S.uke[k]?'✓':'')+'</button>'}).join('')).join('')+'</div><button class="alt" data-a="ukeny">Ny uke</button></section>'}
+
+/* ---------- stasjon ---------- */
+function stState(id){return S.st[id]=S.st[id]||{i:-1,done:false}}
+function openStation(si){if(!unlocked(si))return;const s=STASJONER[si],st=stState(s.id);view={home:false,s:si,i:st.done?-1:st.i};if(view.i>=s.steg.length)view.i=-1;sTog();render()}
+function render(){stopSpeak();const s=STASJONER[view.s],n=s.steg.length,i=view.i;
+ const top='<div class="bar"><button class="alt" data-a="home" aria-label="Til kartet">🗺 Kart</button><div class="bt"><span class="l5">5</span><span class="btx"><b>'+esc(s.navn.toUpperCase())+'</b><small>'+esc(s.tittel)+'</small></span></div><button class="alt" data-a="mute" aria-label="Lyd av eller på">'+(muted?'🔇':'🔊')+'</button></div><p class="lagret mini-l" data-s="'+saveState+'"></p>'
+ +'<div class="prog"><i style="width:'+(i<0?0:Math.round((i)/n*100))+'%"></i></div>';
+ let body='';
+ if(i<0)body=intro(s,view.s);else if(i>=n)body=slutt(s,view.s);else body='<article class="card st-'+s.steg[i].type+'" data-i="'+i+'">'+stepHTML(s.steg[i],s,i)+'</article>';
+ const nav=(i<0||i>=n)?'':'<nav class="nav"><button class="alt" data-a="prev">◀ Tilbake</button><span class="cnt">'+(i+1)+' / '+n+'</span><button class="go" data-a="next" id="next">Neste ▶</button></nav>';
+ $('#app').innerHTML='<div class="runner">'+top+'<main class="wrap narrow">'+body+'</main>'+nav+'</div>';setSaveState(saveState);
+ window.scrollTo(0,0);if(i>=0&&i<n){afterRender(s.steg[i],s,i);upd()}
+ if(i>=0&&i<n&&auto&&canSpeak){const t=$('.card .txt');const b=$('.card .spk');if(t&&b)setTimeout(()=>speak(t,b),350)}}
+function intro(s,si){return '<section class="intro"><div class="skilt"><span class="l5">5</span><div><small>Stasjon '+(si+1)+' av 8</small><b>'+esc(s.navn.toUpperCase())+'</b></div></div><h2>'+esc(s.tittel)+'</h2><p class="tid">⏱ ca. '+s.min+' minutter</p><div class="card"><h3>Dette skal du gjøre:</h3><ol class="plan">'+s.plan.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ol></div><button class="go big" data-a="begin">Start ▶</button></section>'}
+function slutt(s,si){const next=STASJONER[si+1];const st=stState(s.id);
+ if(!st.done){st.done=true;st.i=s.steg.length;save();setTimeout(()=>{sJubel(2);ac()&&hymne(true)},250)}
+ const nyDag=next&&next.dag!==s.dag;
+ return '<section class="intro fin"><div class="stempel">'+esc(s.navn.toUpperCase())+'<small>✓ KLART</small></div><h2>'+(s.slutt?'Du er fremme!':'Stasjon klar!')+'</h2>'
+ +(next?'<p class="big-p">Neste stopp: <b>'+esc(next.navn)+'</b> – '+esc(next.tittel)+'.</p>'+(nyDag?'<p>Det var den siste stasjonen for '+esc(s.dag.toLowerCase())+'. Bra jobba i dag! Neste stasjon er planlagt på '+esc(next.dag.toLowerCase())+'.</p>':'')
+  +'<div class="row c"><button class="go big" data-a="start" data-s="'+(si+1)+'">Kjør videre ▶</button><button class="alt" data-a="home">Til kartet</button></div>'
+  :'<p class="big-p">Du har reist hele linje 5. Nå starter den virkelige jobben: én uke med planen din.</p><p>Vis planen og kortet ditt til læreren din. Bruk ukesjekken på kartet hver dag.</p><div class="row c"><button class="go big" data-a="home">Til kartet ▶</button></div>')+'</section>'}
+
+/* ---------- steg ---------- */
+const K=(s,i)=>s.steg[i].k;
+const svar=(s,i)=>S.svar[K(s,i)];
+const setSvar=(s,i,v)=>{S.svar[K(s,i)]=v;save()};
+function stepHTML(it,s,i){const a=svar(s,i);
+ switch(it.type){
+ case 'les':return (it.bilde?scene(it.bilde):'')+(it.tag?'<span class="tag'+(it.tag==='FORSKNING'?' f':it.tag.startsWith('ET STILLE')?' q':'')+'">'+esc(it.tag)+'</span>':'')+'<h2>'+esc(it.tittel||'')+'</h2><div class="txt">'+paras(it.t)+'</div><div class="row">'+spkBtn()+'</div>';
+ case 'ord':{const seen=a||[];return '<span class="tag">NYE ORD</span><h2>Trykk på hvert ord</h2><p class="hint">Snu alle kortene før du går videre.</p><div class="ordgrid">'+it.ord.map((o,j)=>'<button class="ordk'+(seen.includes(j)?' snudd':'')+'" data-a="ord" data-j="'+j+'"><span class="f">'+esc(o[0])+'</span><span class="b"><b>'+esc(o[0])+'</b>'+esc(o[1])+'</span></button>').join('')+'</div><p class="cntw" id="ordcnt"></p>'}
+ case 'gjett':return '<span class="tag g">HVA TROR DU?</span><h2 class="txt">'+wrapW(it.q)+'</h2><div class="opts">'+it.a.map((o,j)=>'<button data-a="gj" data-j="'+j+'" class="'+(a===j?'valgt':'')+'">'+wrapW(o)+'</button>').join('')+'</div>'+(a!=null?'<p class="fb ok">Du tror: <b>'+esc(it.a[a])+'</b>. Gå videre og finn ut svaret!</p>':'')+'<div class="row">'+spkBtn()+'</div>';
+ case 'mc':{const tried=(S.svar[K(s,i)+':f'])||[];return '<span class="tag m">SJEKK</span><h2 class="txt">'+wrapW(it.q)+'</h2><div class="opts">'+it.a.map((o,j)=>'<button data-a="mc" data-j="'+j+'" class="'+(a===j?'riktig':tried.includes(j)?'feil':'')+'"'+(a===it.r||tried.includes(j)?' disabled':'')+'>'+wrapW(o)+'</button>').join('')+'</div>'+(a===it.r?'<p class="fb ok">✓ Riktig! '+esc(it.forkl||'')+'</p>':tried.length?'<p class="fb no">Ikke helt. Prøv igjen!</p>':'')+'<div class="row">'+spkBtn()+'</div>'}
+ case 'skriv':{const v=a!=null?a.t:it.start;return '<span class="tag s">SKRIV</span><h2 class="txt">'+wrapW(it.q)+'</h2>'+(it.hint?'<p class="hint">'+esc(it.hint)+'</p>':'')+'<textarea id="ta" rows="4" spellcheck="false">'+esc(v)+'</textarea>'+(it.chips&&it.chips.length?'<p class="hint">Trykk for å bruke et forslag:</p><div class="chips">'+it.chips.map(c=>'<button class="chip" data-a="chip">'+esc(c)+'</button>').join('')+'</div>':'')+'<p class="cntw" id="wcnt"></p><div class="row">'+spkBtn()+(it.valgfri?'<button class="alt" data-a="hopp">Hopp over</button>':'')+'</div>'}
+ case 'video':return '<span class="tag v">SE FILMEN</span><h2>'+esc(it.tittel)+'</h2>'+(it.stopp?'<p class="hint">Filmen stopper underveis. Da må du svare.</p>':'')+'<div class="vbox"><video controls playsinline preload="metadata" src="'+esc(it.src)+'"></video>'+(it.stopp?'<div class="vstop" hidden><b>'+esc(it.stopp.q)+'</b><div class="opts">'+it.stopp.a.map((o,j)=>'<button data-a="vs" data-j="'+j+'">'+esc(o)+'</button>').join('')+'</div></div>':'')+'</div>'+(S.svar[K(s,i)+':stopp']!=null?'<p class="hint">Du gjettet: '+esc(it.stopp.a[S.svar[K(s,i)+':stopp']])+'</p>':'')+'<p class="hint" id="vmsg"></p><div class="row"><button class="alt" data-a="sett" id="sett" hidden>Jeg har sett filmen</button></div>';
+ case 'kort':{const p=SPILLERE[it.spiller],har=S.samling.includes(it.spiller);return '<span class="tag k">NYTT SAMLEKORT</span><h2>Du har fått en pakke!</h2><p>Inne i pakken er et nytt spillerkort. Det er spilleren du skal lese om på denne stasjonen.</p><div class="row c"><button class="go big" data-a="pakke">'+(har?'Se kortet igjen':'Åpne pakken 🎁')+'</button></div>'+(har?'<div class="minirow">'+miniKort(p)+'</div><p class="fb ok">Kortet til '+esc(p.navn)+' ligger i samlingen din.</p>':'')}
+ case 'lagkort':return lagkortHTML();
+ case 'odds':return '<span class="tag">SANNHET NUMMER 1</span><h2>Bare 4 av 100</h2><div class="prikker" aria-label="100 prikker, 4 er gule">'+Array.from({length:100},(_,j)=>'<i class="'+([17,42,63,88].includes(j)?'gull':'')+'" style="--d:'+(j*12)+'ms"></i>').join('')+'</div><div class="txt">'+paras(`Forskere fulgte unge talenter i en stor klubb i ti år.
+Bare 4 av 100 spilte på toppnivå ti år senere.
+Mange av de 96 andre var også gode spillere.
+Det er sannhet nummer 1. Den er tøff.`)+'</div><div class="row">'+spkBtn()+'</div>';
+ case 'valg':return valgHTML(it,s,i);
+ case 'meter':return meterHTML(s);
+ case 'planvalg':return planvalgHTML();
+ case 'trening':return treningHTML(s,i);
+ case 'sovn':return sovnHTML(s,i);
+ case 'minplan':return minplanHTML();
+ case 'kontrakt':return kontraktHTML();
+ }return ''}
+function canNext(it,s,i){const a=svar(s,i);
+ switch(it.type){
+ case 'ord':return (a||[]).length>=it.ord.length;
+ case 'gjett':return a!=null;
+ case 'mc':return a===it.r;
+ case 'skriv':return a!=null&&(a.hopp||extra(a.t,it.start)>=need(it));
+ case 'video':return !!S.svar[K(s,i)+':sett'];
+ case 'kort':return S.samling.includes(it.spiller);
+ case 'lagkort':return !!(S.kort&&S.kort.navn&&S.kort.navn.trim());
+ case 'valg':return !!(a&&a.ferdig);
+ case 'planvalg':return (S.svar.topp||[]).length>=1;
+ case 'trening':return !!(a&&a.v&&a.v.length>=2&&a.d&&a.d.length>=1);
+ case 'sovn':return !!S.svar.leggetid;
+ case 'kontrakt':return !!S.signert;
+ default:return true}}
+const need=it=>it.min>=6?3:2;
+const extra=(t,start)=>{const T=(t||'').trim();return T.startsWith(start.trim())?wc(T.slice(start.trim().length)):wc(T)};
+function upd(){const s=STASJONER[view.s],it=s.steg[view.i];const b=$('#next');if(!b)return;const ok=canNext(it,s,view.i);b.disabled=!ok;b.classList.toggle('klar',ok)
+ const oc=$('#ordcnt');if(oc){const n=(svar(s,view.i)||[]).length;oc.textContent=n+' av '+it.ord.length+' ord'}
+ const w=$('#wcnt');if(w){const a=svar(s,view.i);const n=a&&!a.hopp?extra(a.t,it.start):0;w.textContent=n>=need(it)?'✓ Bra!':'Skriv minst '+need(it)+' ord til ('+n+' av '+need(it)+')'}}
+function afterRender(it,s,i){
+ if(it.type==='skriv'){const ta=$('#ta');ta.addEventListener('input',()=>{setSvar(s,i,{t:ta.value});upd()});if(!svar(s,i)){}const L=ta.value.length;try{ta.setSelectionRange(L,L)}catch(e){}}
+ if(it.type==='video')setupVideo(it,s,i);
+ if(it.type==='lagkort')lagkortWire();
+ if(it.type==='valg'){const inp=$('#egenplan');if(inp)inp.addEventListener('input',()=>{S.plans[it.id].t=inp.value;const a2=svar(s,i)||{};a2.ferdig=wc(inp.value)>=2;setSvar(s,i,a2);upd()})}
+ if(it.type==='kontrakt'){const n=$('#sign');n&&n.addEventListener('input',()=>{const b=$('#signbtn');b.disabled=n.value.trim().length<2})}
+}
+function setupVideo(it,s,i){const v=$('.vbox video'),box=$('.vstop'),k=K(s,i);const sett=$('#sett');let maxT=0;
+ const show=()=>{if(sett)sett.hidden=false};
+ if(S.svar[k+':sett'])show();
+ v.addEventListener('error',()=>{$('#vmsg').textContent='Filmen vil ikke starte. Spør læreren din om hjelp, eller trykk på knappen når du har sett den.';show()});
+ v.addEventListener('ended',()=>{S.svar[k+':sett']=true;save();show();upd();sRiktig()});
+ v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime>v.duration*.92)show();
+  if(it.stopp){const T=it.stopp.t;if(S.svar[k+':stopp']==null){if(v.currentTime>=T){v.pause();v.currentTime=T;if(document.fullscreenElement)try{document.exitFullscreen()}catch(e){}box.hidden=false}maxT=Math.max(maxT,Math.min(v.currentTime,T))}}});
+ v.addEventListener('seeking',()=>{if(it.stopp&&S.svar[k+':stopp']==null&&v.currentTime>it.stopp.t)v.currentTime=Math.min(maxT,it.stopp.t)});
+ v.addEventListener('play',()=>{if(it.stopp&&S.svar[k+':stopp']==null&&v.currentTime>=it.stopp.t-.05){v.pause();box.hidden=false}});
+ box&&box.addEventListener('click',e=>{const b=e.target.closest('[data-a=vs]');if(!b)return;e.stopPropagation();S.svar[k+':stopp']=+b.dataset.j;save();box.hidden=true;$('#vmsg').textContent='Du gjettet: '+it.stopp.a[+b.dataset.j]+'. Se videre!';sKlikk();v.play().catch(()=>{})})}
+
+/* ---------- lag kort ---------- */
+function lagkortHTML(){const k=S.kort||(S.kort={navn:'',nr:'4',fot:'Venstre',pos:'Midtstopper',hud:2,har:0,drakt:0,kraft:'Styrke'});
+ const sel=(f,arr,lab)=>'<div class="fld"><b>'+lab+'</b><div class="chips">'+arr.map(v=>'<button class="chip'+(String(k[f])===String(v[0])?' on':'')+'" data-a="kf" data-f="'+f+'" data-v="'+esc(v[0])+'">'+v[1]+'</button>').join('')+'</div></div>';
+ return '<span class="tag k">DITT KORT</span><h2>Lag ditt eget spillerkort</h2><p>Dette kortet er deg. Det blir bedre for hver stasjon du klarer.</p><div class="lag"><div class="prev" id="kprev">'+rareCard(egetKort())+'</div><div class="form">'
+ +'<div class="fld"><b>Fornavnet ditt</b><input id="knavn" maxlength="16" value="'+esc(k.navn)+'" placeholder="Skriv navnet ditt" autocomplete="off"></div>'
+ +'<div class="fld"><b>Draktnummer</b><input id="knr" type="number" min="1" max="99" value="'+esc(k.nr)+'" inputmode="numeric"></div>'
+ +sel('pos',[['Midtstopper','Midtstopper'],['Back','Back'],['Midtbane','Midtbane'],['Spiss','Spiss'],['Keeper','Keeper']],'Posisjon')
+ +sel('fot',[['Venstre','Venstre'],['Høyre','Høyre']],'Beste fot')
+ +sel('hud',HUD.map((h,j)=>[j,'<i class="sw" style="background:'+h[0]+'"></i>']),'Hudfarge')
+ +sel('har',[[0,'Kort'],[1,'Litt lengre'],[2,'Afro']],'Hår')
+ +sel('drakt',DRAKTER.map((d,j)=>[j,'<i class="sw" style="background:linear-gradient(90deg,'+d[0]+' 60%,'+d[1]+' 60%)"></i>']),'Drakt')
+ +sel('kraft',[['Styrke','Styrke'],['Fart','Fart'],['Hodespill','Hodespill'],['Lese spillet','Lese spillet'],['Lederskap','Lederskap'],['Aldri gi opp','Aldri gi opp']],'Superkraft')
+ +'</div></div>'}
+function lagkortWire(){const up=()=>{$('#kprev').innerHTML=rareCard(egetKort());upd()};
+ $('#knavn').addEventListener('input',e=>{S.kort.navn=e.target.value.slice(0,16);save();up()});
+ $('#knr').addEventListener('input',e=>{let v=parseInt(e.target.value,10);if(isNaN(v))return;v=Math.max(1,Math.min(99,v));S.kort.nr=String(v);save();up()})}
+
+/* ---------- valg (dilemma) ---------- */
+function meterSum(){return Object.values(S.meter).reduce((a,b)=>a+b,0)}
+const MAXM=STASJONER.find(s=>s.id==='rodtvet').steg.filter(x=>x.type==='valg').reduce((a,v)=>a+Math.max(...v.a.map(o=>o.e))+(v.twist?Math.max(...v.twist.a.map(o=>o.e)):0),0);
+function linjeMeter(delta){const pos=Math.max(0,Math.min(1,(meterSum()+MAXM*.25)/(MAXM*1.25)));const S8=['Stovner','','','','','','','Paris'];
+ return '<div class="meter"><div class="ml"><i style="width:'+(pos*100)+'%"></i></div>'+S8.map((n,j)=>'<span class="ms'+(n?' lab l'+j:'')+'" style="left:'+(j/7*100)+'%">'+n+'</span>').join('')+'<span class="mt" style="left:'+(pos*100)+'%">🚇</span>'+(delta!=null?'<b class="md '+(delta>0?'pluss':delta<0?'minus':'')+'">'+(delta>0?'+'+delta+' nærmere Paris':delta<0?delta+' tilbake mot Stovner':'Toget står stille')+'</b>':'')+'</div>'}
+function valgHTML(it,s,i){const a=svar(s,i)||{};const P=[];
+ P.push((it.bilde?scene(it.bilde):'')+'<span class="tag g">'+(it.mini?'HVA VELGER DU?':'TØFT VALG')+'</span><h2>'+esc(it.tittel)+'</h2><div class="txt">'+paras(it.scene)+'</div>');
+ P.push('<div class="ask"><b>I denne situasjonen, hva velger du?</b><div class="opts">'+it.a.map((o,j)=>'<button data-a="v1" data-j="'+j+'" class="'+(a.v1===j?'valgt':'')+'"'+(a.v1!=null?' disabled':'')+'>'+wrapW(o.t)+'</button>').join('')+'</div>'+(a.v1!=null?'<p class="fb '+(it.a[a.v1].e>0?'ok':it.a[a.v1].e<0?'no':'')+'">'+esc(it.a[a.v1].fb)+'</p>'+(it.mini?'':linjeMeter(it.a[a.v1].e)):'')+'</div>');
+ if(it.mini){if(a.v1!=null&&!a.ferdig){a.ferdig=true;setSvar(s,i,a)}return P.join('')+'<div class="row">'+spkBtn()+'</div>'}
+ if(a.v1!=null&&it.twist){P.push('<div class="twist"><span class="tag r">MEN SÅ …</span><div class="txt">'+paras(it.twist.scene)+'</div><div class="ask"><b>Hva gjør du nå?</b><div class="opts">'+it.twist.a.map((o,j)=>'<button data-a="v2" data-j="'+j+'" class="'+(a.v2===j?'valgt':'')+'"'+(a.v2!=null?' disabled':'')+'>'+wrapW(o.t)+'</button>').join('')+'</div>'+(a.v2!=null?'<p class="fb '+(it.twist.a[a.v2].e>0?'ok':it.twist.a[a.v2].e<0?'no':'')+'">'+esc(it.twist.a[a.v2].fb)+'</p>'+linjeMeter(it.twist.a[a.v2].e):'')+'</div></div>')}
+ const step3=a.v1!=null&&(!it.twist||a.v2!=null);
+ if(step3){const nm=it.hvem;P.push('<div class="ask"><b>Hva tror du '+esc(nm)+' ville gjort?</b><div class="opts">'+it.a.map((o,j)=>'<button data-a="v3" data-j="'+j+'" class="'+(a.v3===j?'valgt':'')+'"'+(a.v3!=null?' disabled':'')+'>'+esc(o.t)+'</button>').join('')+'</div></div>');
+  if(a.v3!=null)P.push('<div class="ekte"><span class="tag '+(it.ekte.tag==='FORSKNING'?'f':'e')+'">'+esc(it.ekte.tag)+'</span><div class="txt">'+paras(it.ekte.t)+'</div></div>'+(it.hjelp?'<div class="hjelp"><b>Viktig å vite</b><p>Hvis noen presser eller truer deg, er det ikke din feil. Snakk med en voksen du stoler på.</p><p>Du kan ringe <b>Alarmtelefonen for barn og unge: 116 111</b>. Det er gratis. Er det fare, ring <b>112</b>.</p></div>':''))}
+ if(a.v3!=null){const p=S.plans[it.id];P.push('<div class="hvisaa"><span class="tag s">DIN HVIS–SÅ-PLAN</span><p class="hs"><b>'+esc(it.plan.hvis)+'</b> så …</p><div class="opts">'+it.plan.sa.map((o,j)=>'<button data-a="pl" data-j="'+j+'" class="'+(p&&p.j===j?'valgt':'')+'">'+esc(o)+'</button>').join('')+'<button data-a="pl" data-j="-1" class="'+(p&&p.j===-1?'valgt':'')+'">Jeg skriver min egen</button></div>'+(p&&p.j===-1?'<input id="egenplan" placeholder="så …" value="'+esc(p.t||'')+'">':'')+(p?'<p class="planline">✓ Planen din: '+esc(it.plan.hvis+' så '+(p.t||''))+'</p>':'')+'</div>')}
+ return P.join('')+'<div class="row">'+spkBtn()+'</div>'}
+function meterHTML(){const sum=meterSum(),pos=(sum+MAXM*.25)/(MAXM*1.25);
+ const t=pos>.8?'Toget ditt er nesten i Paris! Du tok mange sterke valg.':pos>.55?'Toget ditt er godt på vei. Noen valg var tøffe. Det er helt vanlig.':'Toget ditt står et stykke unna Paris. Det er bra at du var ærlig. Nå vet du hvilke valg du må øve på.';
+ return '<span class="tag">DRØMMEMÅLEREN</span><h2>Hvor kom toget ditt?</h2>'+linjeMeter(null)+'<div class="txt">'+paras(t+`
+Husk: Valgene i appen er bare trening. De ekte valgene tar du på Stovner. Hver dag.`)+'</div><div class="row">'+spkBtn()+'</div>'}
+function planvalgHTML(){const ids=Object.keys(S.plans);const top=S.svar.topp||[];const V=STASJONER.find(s=>s.id==='rodtvet').steg.filter(x=>x.type==='valg');
+ return '<span class="tag s">DINE PLANER</span><h2>Velg de 3 viktigste</h2><p>Hvilke hvis–så-planer trenger du mest? Velg opptil 3. De kommer med i planen din til slutt.</p><div class="opts">'+V.filter(v=>S.plans[v.id]).map(v=>{const p=S.plans[v.id];return '<button data-a="topp" data-k="'+v.id+'" class="'+(top.includes(v.id)?'valgt':'')+'">'+esc(v.plan.hvis+' så '+(p.t||''))+'</button>'}).join('')+'</div><p class="cntw">'+top.length+' av 3 valgt</p>'}
+function treningHTML(s,i){const a=svar(s,i)||{v:[],d:[]};const V=['30 skudd med svak fot','Pasninger mot en vegg i 10 minutter','Løkkefotball med venner i ballbingen','11+ oppvarming før trening','Dueller med en kompis','Sjonglering: slå rekorden din'],D=['Man','Tir','Ons','Tor','Fre','Lør','Søn'];
+ return '<span class="tag s">DIN TRENINGSUKE</span><h2>Lag din egen treningsplan</h2><p>Velg 2 eller 3 ting du skal øve på, i tillegg til treningene med laget.</p><div class="opts">'+V.map(v=>'<button data-a="tv" data-v="'+esc(v)+'" class="'+(a.v.includes(v)?'valgt':'')+'">'+esc(v)+'</button>').join('')+'</div><p><b>Hvilke dager?</b></p><div class="chips">'+D.map(d=>'<button class="chip'+(a.d.includes(d)?' on':'')+'" data-a="td" data-v="'+d+'">'+d+'</button>').join('')+'</div>'+(a.v.length>=2&&a.d.length?'<p class="planline">✓ '+esc(a.v.join(', '))+'. Dager: '+esc(a.d.join(', '))+'.</p>':'')}
+function sovnHTML(){const T=['06:30','07:00','07:30','08:00'];const v=S.svar.opp;const lt=S.svar.leggetid;
+ return '<span class="tag f">REGN UT</span><h2>Når må du legge deg?</h2><p class="txt">'+wrapW('Når må du stå opp på skoledager?')+'</p><div class="chips big">'+T.map(t=>'<button class="chip'+(v===t?' on':'')+'" data-a="opp" data-v="'+t+'">'+t+'</button>').join('')+'</div>'+(lt?'<div class="sovn"><p>Du trenger minst 9 timer søvn.</p><p class="kl">Legg deg klokka <b>'+lt+'</b></p><p>Legg bort mobilen klokka <b>'+S.svar.mobil+'</b>. Da får hjernen roet seg ned.</p></div>':'')}
+function minplanHTML(){const g=k=>{const v=S.svar[k];return v&&!v.hopp?v.t:''};const tr=S.svar[(STASJONER[4].steg.find(x=>x.type==='trening')||{}).k]||{v:[],d:[]};
+ const V=STASJONER.find(s=>s.id==='rodtvet').steg.filter(x=>x.type==='valg');const top=(S.svar.topp||[]);
+ const svarFor=id=>{for(const s of STASJONER){const j=s.steg.findIndex(x=>x.id===id);if(j>=0){const v=S.svar[s.steg[j].k];return v&&!v.hopp?v.t:''}}return ''};
+ return '<span class="tag s">MIN PLAN</span><h2>Planen din</h2><p>Her er alt du har bestemt på reisen.</p><div class="mplan">'
+ +'<div><b>🌟 Drømmen</b><p>'+esc(svarFor('drom')||'–')+'</p></div>'
+ +'<div><b>⚽ Ekstratrening</b><p>'+esc(tr.v.join(', ')||'–')+(tr.d.length?' ('+esc(tr.d.join(', '))+')':'')+'</p></div>'
+ +'<div><b>😴 Leggetid</b><p>'+esc(S.svar.leggetid||'–')+'. Mobilen bort '+esc(S.svar.mobil||'–')+'.</p></div>'
+ +'<div><b>🧠 Hvis–så-planene mine</b>'+(top.length?'<ul>'+top.map(id=>{const v=V.find(x=>x.id===id),p=S.plans[id];return v&&p?'<li>'+esc(v.plan.hvis+' så '+(p.t||''))+'</li>':''}).join('')+'</ul>':'<p>–</p>')+'</div>'
+ +'<div><b>📚 Skolen</b><p>'+esc(svarFor('fag')||'–')+'</p></div>'
+ +'<div><b>🅱️ Plan B</b><p>'+esc(svarFor('planb')||'–')+'</p></div></div><p class="hint">Vil du endre noe? Gå tilbake med kartet og endre svaret.</p>'}
+function kontraktHTML(){const n=(S.kort&&S.kort.navn)||'';
+ return '<span class="tag k">KONTRAKTEN</span><h2>Kontrakten med meg selv</h2><div class="kontrakt txt">'+paras(`Jeg, ${n||'…'}, vet at det er svært få som blir proffer.
+Jeg vet også at det er mulig. Willian og Joshua klarte det.
+Derfor lover jeg meg selv:
+Jeg går på trening, også når noe annet frister.
+Jeg legger meg klokka ${S.svar.leggetid||'…'}.
+Jeg bruker hvis–så-planene mine.
+Jeg tar skolen på alvor. Det er plan B. Og plan A trenger den også.`)+'</div>'
+ +(S.signert?'<p class="sign">'+esc(S.signert)+'</p><p class="fb ok">✓ Skrevet under. Kortet ditt er blitt gull!</p><div class="row c"><button class="alt" data-a="seeget">Se gullkortet</button></div>':'<div class="fld"><b>Skriv navnet ditt for å skrive under</b><input id="sign" autocomplete="off" value=""></div><div class="row c"><button class="go big" id="signbtn" data-a="signer" disabled>✍️ Skriv under</button></div>')+'<div class="row">'+spkBtn()+'</div>'}
+
+/* ---------- klikk ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const A=b.dataset.a;
+ if(A==='start'){ac();openStation(+b.dataset.s);return}
+ if(A==='home'){home();return}
+ if(A==='mute'){toggleMute();return}
+ if(A==='hymne'){if(ac())hymne(false);return}
+ if(A==='lukk'){$('#modal').hidden=true;return}
+ if(A==='kopier'){const t=$('#kopi');const v=t.value;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{b.textContent='✓ Kopiert'}).catch(()=>{t.hidden=false;t.select();b.textContent='Merk og kopier teksten'});return}
+ if(A==='loggut'){loggUt();return}
+ if(A==='vis'){const k=b.dataset.k;const p=k==='deg'?egetKort():SPILLERE[k];packShow(p,null,'Lukk');$('#stage').innerHTML='';const pk=$('#pack');pk.classList.add('show');$('#stage').innerHTML=rareCard(p)+'<div class="ctrl"><button data-p="go">Lukk</button></div>';tilt($('#stage .rare .in'));return}
+ if(A==='uke'){S.uke[b.dataset.k]=!S.uke[b.dataset.k];save();b.classList.toggle('on');b.textContent=S.uke[b.dataset.k]?'✓':'';if(S.uke[b.dataset.k])sRiktig();return}
+ if(A==='ukeny'){S.uke={};save();home();return}
+ if(view.home)return;
+ const s=STASJONER[view.s],i=view.i,it=s.steg[i];
+ if(A==='begin'){view.i=0;stState(s.id).i=0;save();sKlikk();render();return}
+ if(A==='next'){if(!canNext(it,s,i))return;sKlikk();view.i++;const st=stState(s.id);st.i=Math.max(st.i,view.i);if(!st.done)st.i=view.i;save();render();return}
+ if(A==='prev'){view.i--;render();return}
+ if(A==='speak'){const t=b.closest('.card').querySelector('.txt')?b.closest('.card'):b.closest('.card');speak(t,b);return}
+ if(A==='ord'){const j=+b.dataset.j;const a=svar(s,i)||[];if(!a.includes(j)){a.push(j);setSvar(s,i,a)}b.classList.add('snudd');sKlikk();sayShort(it.ord[j][0]+'. '+it.ord[j][1]);upd();if(a.length===it.ord.length)sRiktig();return}
+ if(A==='gj'){setSvar(s,i,+b.dataset.j);sKlikk();render();return}
+ if(A==='mc'){const j=+b.dataset.j;if(j===it.r){setSvar(s,i,j);sRiktig()}else{const f=S.svar[K(s,i)+':f']||[];f.push(j);S.svar[K(s,i)+':f']=f;save();sFeil()}render();return}
+ if(A==='chip'&&it.type==='skriv'){const ta=$('#ta');let v=ta.value;if(!/\s$/.test(v)&&v.length)v+=' ';v+=b.textContent;ta.value=v;setSvar(s,i,{t:v});upd();ta.focus();sKlikk();return}
+ if(A==='hopp'){setSvar(s,i,{hopp:true,t:''});view.i++;render();return}
+ if(A==='sett'){S.svar[K(s,i)+':sett']=true;save();upd();return}
+ if(A==='pakke'){packShow(SPILLERE[it.spiller],()=>{if(!S.samling.includes(it.spiller)){S.samling.push(it.spiller);save()}render()},'Legg i samlingen');return}
+ if(A==='kf'){const f=b.dataset.f;let v=b.dataset.v;if(['hud','har','drakt'].includes(f))v=+v;S.kort[f]=v;save();b.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));$('#kprev').innerHTML=rareCard(egetKort());sKlikk();upd();return}
+ if(A==='v1'||A==='v2'||A==='v3'){const a=svar(s,i)||{};const j=+b.dataset.j;a[A]=j;
+  if(A==='v1'&&!it.mini){S.meter[it.id+'a']=it.a[j].e}
+  if(A==='v2'){S.meter[it.id+'b']=it.twist.a[j].e}
+  setSvar(s,i,a);const e=A==='v1'?it.a[j].e:A==='v2'?it.twist.a[j].e:1;(e>0?sRiktig:e<0?sFeil:sKlikk)();render();setTimeout(()=>{const l=[...document.querySelectorAll('.card .ask,.card .twist,.card .ekte,.card .hvisaa')].pop();l&&l.scrollIntoView({behavior:anim?'smooth':'auto',block:'start'})},60);return}
+ if(A==='pl'){const j=+b.dataset.j;S.plans[it.id]={j,t:j>=0?it.plan.sa[j]:((S.plans[it.id]&&S.plans[it.id].t)||'')};const a=svar(s,i)||{};if(j>=0)a.ferdig=true;else a.ferdig=!!S.plans[it.id].t.trim();setSvar(s,i,a);sKlikk();render();
+  const inp=$('#egenplan');if(inp)inp.focus();
+  setTimeout(()=>{const l=$('.hvisaa');l&&l.scrollIntoView({block:'center'})},60);return}
+ if(A==='topp'){const k=b.dataset.k;let t=S.svar.topp||[];if(t.includes(k))t=t.filter(x=>x!==k);else if(t.length<3)t.push(k);S.svar.topp=t;save();sKlikk();render();return}
+ if(A==='tv'||A==='td'){const a=svar(s,i)||{v:[],d:[]};const arr=A==='tv'?a.v:a.d,v=b.dataset.v;const k=arr.indexOf(v);if(k>=0)arr.splice(k,1);else if(A==='td'||arr.length<3)arr.push(v);setSvar(s,i,a);sKlikk();render();return}
+ if(A==='opp'){const v=b.dataset.v;S.svar.opp=v;const [h,m]=v.split(':').map(Number);const tot=(h*60+m-9*60+1440)%1440;const f=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');S.svar.leggetid=f(tot);S.svar.mobil=f((tot-30+1440)%1440);save();sRiktig();render();return}
+ if(A==='signer'){const n=($('#sign').value||'').trim();if(n.length<2)return;S.signert=n;save();packShow(egetKort(),()=>{render()},'Videre',true);setTimeout(()=>{},0);return}
+ if(A==='seeget'){const p=egetKort();packShow(p,null,'Lukk');$('#pack').classList.add('show');$('#stage').innerHTML=rareCard(p)+'<div class="ctrl"><button data-p="go">Lukk</button></div>';tilt($('#stage .rare .in'));return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)$('#modal').hidden=true});
+
+/* ---------- velkomst ---------- */
+function splash(){const sp=$('#splash');sp.hidden=false;sp.innerHTML=scene('paris',1)+'<div class="spin"><p class="kick">LINJE 5</p><h1>Fotball<br>skolen</h1><p>Fra Stovner til toppen</p><button class="go big" id="kick">Trykk for å starte ▶</button><button class="lnk" id="kickm">Start uten lyd</button></div>';
+ const go=m=>{if(m){muted=true;S.muted=true;save()}sp.classList.add('ut');if(!m&&ac()){hymne(true);sJubel(2.5)}setTimeout(()=>{sp.hidden=true},700);home()};
+ $('#kick').onclick=()=>go(false);$('#kickm').onclick=()=>go(true);$('#kick').focus()}
+boot();
+
+/* ---------- innlogging ---------- */
+async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:body?JSON.stringify(body):undefined});let j={};try{j=await r.json()}catch(e){}return {s:r.status,j}}
+function lastInn(data){const srv=data||{};let loc=null;try{loc=JSON.parse(localStorage.getItem(cacheKey())||'null')}catch(e){}
+ const brukLokal=!!(loc&&loc._t&&(!srv._t||loc._t>srv._t));S=brukLokal?loc:srv;def();if(BRUKER.rolle==='laerer')S.alle=true;muted=!!S.muted;
+ if(brukLokal){dirty=true;push()}}
+async function boot(){$('#app').innerHTML='<div class="laster"><p>Laster Fotballskolen …</p></div>';
+ let r;try{r=await api('/api/meg')}catch(e){r={s:0,j:{}}}
+ if(r.s===200){BRUKER=r.j.bruker;lastInn(r.j.data);splash();return}
+ if(r.s===401){visLogin();return}
+ $('#app').innerHTML='<div class="laster"><p>'+esc(r.j.feil||'Fikk ikke kontakt med serveren. Sjekk nettet.')+'</p><button class="go" id="igjen">Prøv igjen</button></div>';$('#igjen').onclick=()=>location.reload()}
+function visLogin(msg){stopSpeak();$('#splash').hidden=true;$('#pack').hidden=true;
+ const kode=new URLSearchParams(location.search).get('kode')||'';const ny=!!kode&&!msg;
+ $('#app').innerHTML='<div class="login">'+scene('stadion',1)+'<div class="lin"><p class="kick">LINJE 5</p><h1>Fotballskolen</h1><p class="sub">Fra Stovner til toppen</p>'
+ +'<div class="lcard"><div class="tabs" role="tablist"><button type="button" role="tab" data-t="inn">Logg inn</button><button type="button" role="tab" data-t="ny">Ny bruker</button></div>'
+ +(msg?'<p class="lmsg">'+esc(msg)+'</p>':'')
+ +'<form id="lf" novalidate><label>Brukernavn<input id="lu" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="24"></label>'
+ +'<label>Passord<span class="pw"><input id="lp" name="password" type="password" autocomplete="current-password" maxlength="72"><button type="button" class="vis" id="vispw" aria-label="Vis passordet">Vis</button></span></label>'
+ +'<label class="nyfelt">Kode fra læreren<input id="lk" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="40" value="'+esc(kode)+'"></label>'
+ +'<p class="nyfelt hint2">Lag et brukernavn uten mellomrom, for eksempel <b>adam7</b>. Ikke bruk etternavnet ditt. Passordet må ha minst 4 tegn. Skriv det ned et trygt sted!</p>'
+ +'<p class="lerr" id="le" role="alert"></p><button class="go big" id="lb" type="submit">Logg inn ▶</button></form></div>'
+ +'<p class="glemt">Glemt passordet? Spør læreren din. Læreren kan lage et nytt.</p></div></div>';
+ const setT=t=>{const nyT=t==='ny';document.querySelectorAll('.tabs [data-t]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));document.querySelectorAll('.nyfelt').forEach(e=>e.hidden=!nyT);$('#lb').textContent=nyT?'Lag bruker ▶':'Logg inn ▶';$('#lp').setAttribute('autocomplete',nyT?'new-password':'current-password');$('#le').textContent=''};
+ setT(ny?'ny':'inn');
+ document.querySelectorAll('.tabs [data-t]').forEach(b=>b.onclick=()=>setT(b.dataset.t));
+ $('#vispw').onclick=()=>{const p=$('#lp');const s=p.type==='password';p.type=s?'text':'password';$('#vispw').textContent=s?'Skjul':'Vis'};
+ $('#lf').onsubmit=async e=>{e.preventDefault();const nyT=$('.tabs [data-t=ny]').getAttribute('aria-selected')==='true';const u=$('#lu').value.trim(),p=$('#lp').value,k=$('#lk').value.trim();
+  const err=$('#le');err.textContent='';if(!u||!p){err.textContent='Skriv brukernavn og passord.';return}if(nyT&&!k){err.textContent='Skriv koden du har fått av læreren.';return}
+  const b=$('#lb');b.disabled=true;const old=b.textContent;b.textContent='Vent litt …';
+  let r;try{r=await api(nyT?'/api/registrer':'/api/logginn',nyT?{brukernavn:u,passord:p,kode:k}:{brukernavn:u,passord:p})}catch(x){r={s:0,j:{feil:'Fikk ikke kontakt med serveren. Sjekk nettet.'}}}
+  b.disabled=false;b.textContent=old;
+  if(r.s!==200){err.textContent=r.j.feil||'Noe gikk galt. Prøv igjen.';return}
+  let m;try{m=await api('/api/meg')}catch(x){m={s:0}}if(m.s!==200){err.textContent='Innloggingen virket ikke. Prøv igjen.';return}
+  const forrige=BRUKER&&BRUKER.brukernavn;const lokalt=forrige===m.j.bruker.brukernavn?S:null;BRUKER=m.j.bruker;if(location.search)history.replaceState(null,'',location.pathname);
+  if(lokalt&&lokalt._t&&(!m.j.data._t||lokalt._t>m.j.data._t)){S=lokalt;def();dirty=true;push()}else lastInn(m.j.data);
+  if(forrige)home();else splash()};
+ if(!ny)$('#lu').focus()}
+async function loggUt(){const b=document.querySelector('[data-a=loggut]');if(dirty||saving){clearTimeout(saveTimer);await push()}
+ if((dirty||saveState==='feil')&&b&&!b.dataset.ok){b.dataset.ok='1';b.textContent='Ikke lagret! Trykk igjen for å logge ut likevel';return}
+ try{await api('/api/loggut',{})}catch(e){}try{localStorage.removeItem(cacheKey())}catch(e){}BRUKER=null;S={};def();dirty=false;visLogin()}
+
+</script>
+</body>
+</html>

@@ -133,7 +133,7 @@ function toggleMute(){muted=!muted;S.muted=muted;save();if(muted)stopSpeak();doc
 
 function home(){stopSpeak();view={home:true};const c=curStation(),done=c>=STASJONER.length;
  const k=egetKort();
- let h='<header class="hero">'+scene('stadion',1)+'<div class="hin"><p class="kick">LINJE 5</p><h1>Fotballskolen</h1><p class="sub">Fra Stovner til toppen'+(S.kort&&S.kort.navn?', '+esc(S.kort.navn):'')+'.</p>'
+ let h='<header class="hero">'+scene('stadion',1)+'<div class="hin"><p class="kick">LINJE 5</p><h1>Fotballskolen</h1><p class="sub">Fra Stovner til toppen.</p>'+hilsenHTML()
  +(done?'<button class="go big" data-a="hymne">🎺 Spill hymnen</button>':'<button class="go big" data-a="start" data-s="'+c+'">'+(c===0&&!S.st.stovner?'Start reisen ▶':'Kjør videre: '+esc(STASJONER[c].navn)+' ▶')+'</button>')+'</div></header>';
  h+='<main class="wrap"><section class="box info"><h2>Slik fungerer det</h2><ol class="how"><li><b>8 stasjoner</b> på linje 5. Fra Stovner til Paris.</li><li>Hver stasjon tar <b>ca. 40 minutter</b>.</li><li>Gjør ferdig én stasjon før du kan reise videre.</li><li>Trykk <b>🔊 Les høyt</b> hvis du vil høre teksten.</li></ol></section>';
  h+='<section class="box"><h2>Kartet</h2><ol class="kart">'+STASJONER.map((s,i)=>{const ok=S.st[s.id]&&S.st[s.id].done,open=unlocked(i),here=i===c;
@@ -148,6 +148,19 @@ function miniKort(p){return '<span class="mk" style="--c1:'+p.farger[0]+';--c2:'
 function ukesjekk(){const D=['M','T','O','T','F','L','S'],V=['Trente','La meg i tide','Brukte en hvis–så-plan'];
  return '<section class="box"><h2>Ukesjekk</h2><p>Kryss av hver dag. Proffer følger med på vanene sine.</p><div class="uke"><div></div>'+D.map(d=>'<b>'+d+'</b>').join('')+V.map((v,vi)=>'<span>'+v+'</span>'+D.map((d,di)=>{const k=vi+'-'+di;return '<button class="ck'+(S.uke[k]?' on':'')+'" data-a="uke" data-k="'+k+'" aria-label="'+v+' '+d+'">'+(S.uke[k]?'✓':'')+'</button>'}).join('')).join('')+'</div><button class="alt" data-a="ukeny">Ny uke</button></section>'}
 
+
+/* ---------- hilsen ---------- */
+function fornavn(){const n=(S.kort&&S.kort.navn&&S.kort.navn.trim())||((typeof BRUKER!=='undefined'&&BRUKER)?(BRUKER.brukernavn.split(/[._-]/)[0].replace(/\d+$/,'')||BRUKER.brukernavn):'');return n?n.charAt(0).toUpperCase()+n.slice(1):''}
+function sidenSist(t){if(!t)return '';const d=new Date(t),n=new Date();const dag=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate());const diff=Math.round((dag(n)-dag(d))/864e5);
+ return diff<=0?'tidligere i dag':diff===1?'i går':diff<7?['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'][d.getDay()]:diff+' dager siden'}
+function hilsenHTML(){const n=fornavn(),c=curStation(),forrige=S.forrige;
+ const hei='<h2 class="hei">Hei'+(n?', '+esc(n):'')+'!</h2>';let t='';
+ if(c>=STASJONER.length)t='<p>Du har reist hele linje 5 og skrevet under kontrakten. Nå er det de ekte valgene som gjelder. Husk å krysse av i ukesjekken.</p>';
+ else{const s=STASJONER[c],st=S.st[s.id],nx=STASJONER[c+1],pv=STASJONER[c-1];
+  if(c===0&&!(st&&st.i>=0))t='<p>Velkommen til Fotballskolen. Reisen din starter her på <b>Stovner</b>. Første stopp: <b>'+esc(s.tittel)+'</b>.</p>';
+  else if(st&&st.i>=0){const n2=s.steg.length;t='<p>'+(forrige?'Sist du var her ('+esc(sidenSist(forrige))+'), stoppet':'Sist stoppet')+' du på <b>'+esc(s.navn)+'</b> – '+esc(s.tittel)+'. Du var kommet til steg '+Math.min(st.i+1,n2)+' av '+n2+'.</p><p>Nå gjør du ferdig '+esc(s.navn)+'.'+(nx?' Neste stopp etter det: <b>'+esc(nx.navn)+'</b> – '+esc(nx.tittel)+'.':' Det er endestasjonen!')+'</p>'}
+  else t='<p>'+(forrige?'Sist du var her ('+esc(sidenSist(forrige))+'), ble':'Sist ble')+' du ferdig med <b>'+esc(pv.navn)+'</b>. Bra jobba!</p><p>Nå er du på vei til <b>'+esc(s.navn)+'</b> – '+esc(s.tittel)+'.</p>'}
+ return '<div class="hilsen">'+hei+t+'</div>'}
 /* ---------- stasjon ---------- */
 function stState(id){return S.st[id]=S.st[id]||{i:-1,done:false}}
 function openStation(si){if(!unlocked(si))return;const s=STASJONER[si],st=stState(s.id);view={home:false,s:si,i:st.done?-1:st.i};if(view.i>=s.steg.length)view.i=-1;sTog();render()}
@@ -337,7 +350,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)$('#modal').hidden=true});
 
 /* ---------- velkomst ---------- */
-function splash(){const sp=$('#splash');sp.hidden=false;sp.innerHTML=scene('paris',1)+'<div class="spin"><p class="kick">LINJE 5</p><h1>Fotball<br>skolen</h1><p>Fra Stovner til toppen</p><button class="go big" id="kick">Trykk for å starte ▶</button><button class="lnk" id="kickm">Start uten lyd</button></div>';
+function splash(){if(!splash.ok){splash.ok=1;S.forrige=S.besok||null;S.besok=Date.now();save()}const sp=$('#splash');sp.hidden=false;sp.innerHTML=scene('paris',1)+'<div class="spin"><p class="kick">LINJE 5</p><h1>Fotball<br>skolen</h1>'+(fornavn()?'<p class="sphei">Hei, '+esc(fornavn())+'!</p>':'')+'<p>Fra Stovner til toppen</p><button class="go big" id="kick">Trykk for å starte ▶</button><button class="lnk" id="kickm">Start uten lyd</button></div>';
  const go=m=>{if(m){muted=true;S.muted=true;save()}sp.classList.add('ut');if(!m&&ac()){hymne(true);sJubel(2.5)}setTimeout(()=>{sp.hidden=true},700);home()};
  $('#kick').onclick=()=>go(false);$('#kickm').onclick=()=>go(true);$('#kick').focus()}
 boot();
